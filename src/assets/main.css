@@ -1,1 +1,122 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/pixelify-sans';
+@import '@fontsource/anonymous-pro/400.css';
+@import '@fontsource/anonymous-pro/700.css';
+@import 'pixelarticons/fonts/pixelart-icons-font.css';
+
+@theme {
+  --font-pixel: 'Pixelify Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Anonymous Pro', ui-monospace, monospace;
+  --default-font-family: var(--font-mono);
+
+  /* Colours: Theme collection, one mode (dark) */
+  --color-bg-base: #0b0203; /* screen background */
+  --color-bg-surface: #120304; /* windows */
+  --color-bg-raised: #3a0709; /* active row */
+
+  --color-line-hair: rgb(255 42 31 / 15%); /* dividers */
+  --color-line-strong: rgb(255 42 31 / 45%); /* outlines */
+
+  --color-text-primary: #f1e4e4;
+  --color-text-secondary: #c79c9c;
+  --color-text-muted: #a07878;
+
+  --color-red-main: #ff2a1f; /* actions, bars */
+  --color-red-text: #ff3b30; /* titles */
+  --color-red-on: #0a0000; /* text on red */
+  --color-red-deep: #4a080a;
+  --color-red-decor: #3a0607; /* background HUD */
+  --color-red-decor-text: #5a1012;
+
+  --color-human-accent: #ffc21a; /* human marking */
+  --color-human-on: #0a0000;
+  --color-human-tint: rgb(255 194 26 / 15%);
+
+  --color-state-valid: #43f27e; /* valid, AI ally */
+  --color-state-valid-tint: rgb(67 242 126 / 10%);
+  --color-state-halluc: #ff3b30; /* hallucination */
+  --color-state-halluc-tint: rgb(255 59 48 / 15%);
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-bg-base);
+    color: var(--color-text-primary);
+  }
+}
+
+/* Type scale: Pixelify Sans for titles, Anonymous Pro for text */
+
+@utility display-xl {
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  font-size: 80px;
+  line-height: 80px;
+}
+
+@utility display-l {
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  font-size: 44px;
+  line-height: 48px;
+}
+
+@utility display-m {
+  font-family: var(--font-pixel);
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 36px;
+}
+
+@utility display-s {
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 24px;
+}
+
+@utility pixel-label {
+  font-family: var(--font-pixel);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+@utility mono-title {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 26px;
+}
+
+@utility mono-report {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 28px;
+}
+
+@utility mono-body {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+@utility mono-label {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+@utility mono-meta {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 18px;
+}
