@@ -27,6 +27,7 @@
   --color-red-deep: #4a080a;
   --color-red-decor: #3a0607; /* background HUD */
   --color-red-decor-text: #5a1012;
+  --color-red-hud: #46090b; /* background HUD rings */
 
   --color-human-accent: #ffc21a; /* human marking */
   --color-human-on: #0a0000;
@@ -36,6 +37,77 @@
   --color-state-valid-tint: rgb(67 242 126 / 10%);
   --color-state-halluc: #ff3b30; /* hallucination */
   --color-state-halluc-tint: rgb(255 59 48 / 15%);
+
+  /* Effects */
+  --shadow-hard: 4px 4px 0 var(--color-red-deep); /* raised buttons */
+  --shadow-human-glow: 0 0 8px rgb(255 194 26 / 35%); /* human marking */
+  --shadow-window-glow: 0 0 18px rgb(255 42 31 / 25%); /* windows */
+  --shadow-cursor-glow: 0 0 6px rgb(255 42 31 / 40%); /* status bar cursor */
+  --text-shadow-red-glow: 0 0 12px rgb(255 42 31 / 60%); /* big red titles and numbers */
+  --text-shadow-red-glow-sm: 0 0 6px rgb(255 42 31 / 40%); /* small red figures */
+  --text-shadow-valid-glow: 0 0 8px rgb(67 242 126 / 45%); /* green figures */
+
+  /* Motion */
+  --animate-blink: blink 1s steps(1, end) infinite; /* terminal cursor */
+  --animate-hud-drift: hud-drift 40s ease-in-out infinite alternate; /* background */
+  --animate-code-scroll: code-scroll 90s linear infinite; /* background store code */
+  --animate-digit-flicker: digit-flicker 6s steps(1, end) infinite; /* background digits */
+  --animate-band-rise: band-rise 12s linear infinite; /* background HUD line */
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes hud-drift {
+    from {
+      transform: scale(1) translate(0, 0);
+    }
+    to {
+      transform: scale(1.06) translate(-1.5%, 1%);
+    }
+  }
+
+  /* The code is rendered twice, so moving up by half loops without a seam */
+  @keyframes code-scroll {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(-50%);
+    }
+  }
+
+  @keyframes digit-flicker {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    90% {
+      opacity: 0.25;
+    }
+    92% {
+      opacity: 1;
+    }
+    95% {
+      opacity: 0.5;
+    }
+    97% {
+      opacity: 1;
+    }
+  }
+
+  /* In the HUD's 1440 × 900 SVG units: from just below the bottom edge to just above the top.
+     The bands sit at y 300–336. */
+  @keyframes band-rise {
+    from {
+      transform: translateY(610px);
+    }
+    to {
+      transform: translateY(-340px);
+    }
+  }
 }
 
 @layer base {
