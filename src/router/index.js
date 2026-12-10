@@ -1,33 +1,69 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import OnboardingView from '../views/OnboardingView.vue'
+import StartView from '@/views/StartView.vue'
 
+// One route per screen of the Figma file (Ecrãs v2 · retro), in play order
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     {
       path: '/',
-      name: 'onboarding',
-      component: OnboardingView,
+      name: 'start', // 01 Ecrã inicial
+      component: StartView,
     },
     {
-      path: '/quiz',
-      name: 'quiz',
-      component: () => import('../views/QuizView.vue'),
+      path: '/onboarding',
+      name: 'onboarding', // 02 Recrutamento
+      component: () => import('@/views/OnboardingView.vue'),
     },
     {
-      path: '/dilema',
-      name: 'dilema',
-      component: () => import('../views/DilemaView.vue'),
+      path: '/base',
+      name: 'base', // 03 Base da célula
+      component: () => import('@/views/BaseView.vue'),
+    },
+    {
+      path: '/mission/alert',
+      name: 'mission-alert', // 04 Alerta de missão
+      component: () => import('@/views/MissionAlertView.vue'),
     },
     {
       path: '/mission',
-      name: 'mission',
-      component: () => import('../views/MissionView.vue'),
+      name: 'mission', // 05 Análise de relatório
+      component: () => import('@/views/MissionView.vue'),
     },
     {
-      path: '/progress',
-      name: 'progress',
-      component: () => import('../views/ProgressView.vue'),
+      path: '/mission/result',
+      name: 'mission-result', // 06 Resultado da missão
+      component: () => import('@/views/MissionResultView.vue'),
+    },
+    {
+      path: '/dilema',
+      name: 'dilema', // 07 Dilema
+      component: () => import('@/views/DilemaView.vue'),
+    },
+    {
+      path: '/archive',
+      name: 'archive', // 08 Arquivo de relatórios
+      component: () => import('@/views/ArchiveView.vue'),
+    },
+    {
+      path: '/quiz',
+      name: 'quiz', // 09 Quiz do capítulo
+      component: () => import('@/views/QuizView.vue'),
+    },
+    {
+      path: '/rank',
+      name: 'rank', // 10 Nova patente
+      component: () => import('@/views/RankView.vue'),
+    },
+    {
+      path: '/profile',
+      name: 'profile', // 11 Perfil
+      component: () => import('@/views/ProfileView.vue'),
+    },
+    {
+      path: '/design-system',
+      name: 'design-system',
+      component: () => import('@/views/DesignSystemView.vue'),
     },
   ],
 })
