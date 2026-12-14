@@ -1,35 +1,194 @@
-@import './base.css';
+@import 'tailwindcss';
+@import '@fontsource-variable/pixelify-sans';
+@import '@fontsource/anonymous-pro/400.css';
+@import '@fontsource/anonymous-pro/700.css';
+@import 'pixelarticons/fonts/pixelart-icons-font.css';
 
-#app {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  font-weight: normal;
-}
+@theme {
+  --font-pixel: 'Pixelify Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Anonymous Pro', ui-monospace, monospace;
+  --default-font-family: var(--font-mono);
 
-a,
-.green {
-  text-decoration: none;
-  color: hsla(160, 100%, 37%, 1);
-  transition: 0.4s;
-  padding: 3px;
-}
+  /* Colours: Theme collection, one mode (dark) */
+  --color-bg-base: #0b0203; /* screen background */
+  --color-bg-surface: #120304; /* windows */
+  --color-bg-raised: #3a0709; /* active row */
 
-@media (hover: hover) {
-  a:hover {
-    background-color: hsla(160, 100%, 37%, 0.2);
+  --color-line-hair: rgb(255 42 31 / 15%); /* dividers */
+  --color-line-strong: rgb(255 42 31 / 45%); /* outlines */
+
+  --color-text-primary: #f1e4e4;
+  --color-text-secondary: #c79c9c;
+  --color-text-muted: #a07878;
+
+  --color-red-main: #ff2a1f; /* actions, bars */
+  --color-red-text: #ff3b30; /* titles */
+  --color-red-on: #0a0000; /* text on red */
+  --color-red-deep: #4a080a;
+  --color-red-decor: #3a0607; /* background HUD */
+  --color-red-decor-text: #5a1012;
+  --color-red-hud: #46090b; /* background HUD rings */
+
+  --color-human-accent: #ffc21a; /* human marking */
+  --color-human-on: #0a0000;
+  --color-human-tint: rgb(255 194 26 / 15%);
+
+  --color-state-valid: #43f27e; /* valid, AI ally */
+  --color-state-valid-tint: rgb(67 242 126 / 10%);
+  --color-state-halluc: #ff3b30; /* hallucination */
+  --color-state-halluc-tint: rgb(255 59 48 / 15%);
+
+  /* Effects */
+  --shadow-hard: 4px 4px 0 var(--color-red-deep); /* raised buttons */
+  --shadow-human-glow: 0 0 8px rgb(255 194 26 / 35%); /* human marking */
+  --shadow-window-glow: 0 0 18px rgb(255 42 31 / 25%); /* windows */
+  --shadow-cursor-glow: 0 0 6px rgb(255 42 31 / 40%); /* status bar cursor */
+  --text-shadow-red-glow: 0 0 12px rgb(255 42 31 / 60%); /* big red titles and numbers */
+  --text-shadow-red-glow-sm: 0 0 6px rgb(255 42 31 / 40%); /* small red figures */
+  --text-shadow-valid-glow: 0 0 8px rgb(67 242 126 / 45%); /* green figures */
+
+  /* Motion */
+  --animate-blink: blink 1s steps(1, end) infinite; /* terminal cursor */
+  --animate-hud-drift: hud-drift 40s ease-in-out infinite alternate; /* background */
+  --animate-code-scroll: code-scroll 90s linear infinite; /* background store code */
+  --animate-digit-flicker: digit-flicker 6s steps(1, end) infinite; /* background digits */
+  --animate-band-rise: band-rise 12s linear infinite; /* background HUD line */
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes hud-drift {
+    from {
+      transform: scale(1) translate(0, 0);
+    }
+    to {
+      transform: scale(1.06) translate(-1.5%, 1%);
+    }
+  }
+
+  /* The code is rendered twice, so moving up by half loops without a seam */
+  @keyframes code-scroll {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(-50%);
+    }
+  }
+
+  @keyframes digit-flicker {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    90% {
+      opacity: 0.25;
+    }
+    92% {
+      opacity: 1;
+    }
+    95% {
+      opacity: 0.5;
+    }
+    97% {
+      opacity: 1;
+    }
+  }
+
+  /* In the HUD's 1440 × 900 SVG units: from just below the bottom edge to just above the top.
+     The bands sit at y 300–336. */
+  @keyframes band-rise {
+    from {
+      transform: translateY(610px);
+    }
+    to {
+      transform: translateY(-340px);
+    }
   }
 }
 
-@media (min-width: 1024px) {
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
   body {
-    display: flex;
-    place-items: center;
+    background-color: var(--color-bg-base);
+    color: var(--color-text-primary);
   }
+}
 
-  #app {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    padding: 0 2rem;
-  }
+/* Type scale: Pixelify Sans for titles, Anonymous Pro for text */
+
+@utility display-xl {
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  font-size: 80px;
+  line-height: 80px;
+}
+
+@utility display-l {
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  font-size: 44px;
+  line-height: 48px;
+}
+
+@utility display-m {
+  font-family: var(--font-pixel);
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 36px;
+}
+
+@utility display-s {
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 24px;
+}
+
+@utility pixel-label {
+  font-family: var(--font-pixel);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+@utility mono-title {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 26px;
+}
+
+@utility mono-report {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 28px;
+}
+
+@utility mono-body {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+@utility mono-label {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+@utility mono-meta {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 18px;
 }
