@@ -5,6 +5,8 @@ import BaseIcon from '@/components/atoms/BaseIcon.vue'
 import KeyCap from '@/components/atoms/KeyCap.vue'
 import AppWindow from '@/components/organisms/AppWindow.vue'
 import GameScreen from '@/components/templates/GameScreen.vue'
+import { useGameStateStore } from '@/stores/gameState'
+import { useStoryStore } from '@/stores/story'
 
 const DIALOGUE = [
   'Não temos muito tempo, por isso vou ser direto.',
@@ -21,9 +23,9 @@ const BOOT = [
   { text: 'taxa de alucinação medida', ok: true },
 ]
 
-const RATE = 60
+const RATE = computed(() => Math.round(gameState.hallucinationRate * 100))
 const BLOCKS = 20
-const filled = Math.round((RATE / 100) * BLOCKS)
+const filled = computed(() => Math.round((RATE.value / 100) * BLOCKS))
 
 // Lines shown so far: the three lines of dialogue, then the call to action
 const shown = ref(1)
@@ -31,6 +33,9 @@ const total = DIALOGUE.length + 1
 const done = computed(() => shown.value >= total)
 const start = useTemplateRef('start')
 const explainOpen = ref(false)
+
+const gameState = useGameStateStore()
+const story = useStoryStore()
 
 const advance = async () => {
   if (!done.value) {
@@ -87,7 +92,13 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 
             <div v-if="done" class="flex flex-col gap-3">
               <div class="flex items-center gap-4">
-                <BaseButton ref="start" icon="arrow-right" to="/base">Ligar a IA aliada</BaseButton>
+                <BaseButton
+                  ref="start"
+                  icon="arrow-right"
+                  to="/base"
+                  @click="story.completeOnboarding()"
+                  >Ligar a IA aliada</BaseButton
+                >
                 <BaseButton
                   variant="link"
                   :aria-expanded="explainOpen"

@@ -13,7 +13,8 @@ export const useStoryStore = defineStore('story', {
     state: () => ({
         currentChapter: INIT_CHAPTER,
         decisions: [],
-        requiredClearance: INIT_RANK
+        requiredClearance: INIT_RANK,
+        onboardingDone: false
     }),
     getters: {
         ownDecisionRate() { }
@@ -21,7 +22,8 @@ export const useStoryStore = defineStore('story', {
     actions: {
         registerDecision(dilemmaId, ownDecision) { },
         advanceChapter() { },
-        checkClearance(missionId) { }
+        checkClearance(missionId) { },
+        completeOnboarding() { this.onboardingDone = true }
     },
     persist: true
 })

@@ -7,10 +7,16 @@ import BaseTag from '@/components/atoms/BaseTag.vue'
 import HumanMark from '@/components/atoms/HumanMark.vue'
 import AppWindow from '@/components/organisms/AppWindow.vue'
 import GameScreen from '@/components/templates/GameScreen.vue'
+import { useMissionStore } from '@/stores/mission'
+import { useStoryStore } from '@/stores/story'
 
 const router = useRouter()
 
 const glow = 'text-shadow-red-glow'
+const mission = useMissionStore()
+const story = useStoryStore()
+
+const enter = () => router.push(story.onboardingDone ? '/base' : '/onboarding')
 
 // Bulletin lines. Each part is plain text or { mark } for a passage marked as human.
 const BULLETIN = [
@@ -102,10 +108,17 @@ onBeforeUnmount(() => {
             Junta-te à resistência e treina uma IA que ainda erra.
           </p>
           <div class="flex items-center gap-3 pt-4">
-            <BaseButton icon="arrow-right" to="/onboarding" aria-keyshortcuts="Enter">
-              Começar a resistência
+            iv class="flex items-center gap-3 pt-4">
+            <BaseButton
+              icon="arrow-right"
+              :to="story.onboardingDone ? '/base' : '/onboarding'"
+              aria-keyshortcuts="Enter"
+            >
+              {{ story.onboardingDone ? 'Continuar a resistência' : 'Começar a resistência' }}
             </BaseButton>
-            <BaseButton variant="outline" to="/mission">Continuar · Missão 03</BaseButton>
+            <BaseButton v-if="story.onboardingDone" variant="outline" to="/mission">
+              Continuar · Missão {{ String(mission.currentMission).padStart(2, '0') }}
+            </BaseButton>
           </div>
         </div>
 
