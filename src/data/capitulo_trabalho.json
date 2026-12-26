@@ -1,0 +1,201 @@
+{
+  "quiz": {
+    "title": "Quiz do capítulo · Trabalho",
+    "heading": "Capítulo_2 trabalho",
+    "requires": "ensino",
+    "questions": [
+      {
+        "placeholder": true,
+        "text": "A IA resume uma reunião e atribui-te uma tarefa que não aceitaste. O que fazes primeiro?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Cumpres a tarefa, porque está no resumo"
+          },
+          {
+            "key": "B",
+            "text": "Comparas com as notas ou a gravação e corriges"
+          },
+          {
+            "key": "C",
+            "text": "Apagas o resumo sem avisar"
+          },
+          {
+            "key": "D",
+            "text": "Pedes à IA um resumo mais curto"
+          }
+        ],
+        "answer": "B",
+        "explanation": "Um resumo também pode inventar. O registo original é que conta."
+      },
+      {
+        "placeholder": true,
+        "text": "Um colega quer colar dados de clientes numa ferramenta pública de IA. Qual é o problema?",
+        "options": [
+          {
+            "key": "A",
+            "text": "A ferramenta pode ser lenta"
+          },
+          {
+            "key": "B",
+            "text": "O texto pode ficar comprido"
+          },
+          {
+            "key": "C",
+            "text": "Os dados podem sair do controlo da empresa"
+          },
+          {
+            "key": "D",
+            "text": "A IA não lê tabelas"
+          }
+        ],
+        "answer": "C",
+        "explanation": "O que colas numa ferramenta externa pode ser guardado. Dados pessoais não devem sair sem autorização."
+      },
+      {
+        "placeholder": true,
+        "text": "Uma IA ordena candidatos a um emprego com base em contratações antigas. Que risco existe?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Repetir as injustiças dessas contratações"
+          },
+          {
+            "key": "B",
+            "text": "Escolher sempre o mais novo"
+          },
+          {
+            "key": "C",
+            "text": "Demorar mais do que uma pessoa"
+          },
+          {
+            "key": "D",
+            "text": "Nenhum, porque a máquina é neutra"
+          }
+        ],
+        "answer": "A",
+        "explanation": "O modelo aprende com o passado, incluindo os seus preconceitos."
+      },
+      {
+        "placeholder": true,
+        "text": "Um relatório de IA liga a uma página real, de um site conhecido. Isso chega para confiar?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Sim, o site é conhecido"
+          },
+          {
+            "key": "B",
+            "text": "Sim, se a ligação abrir"
+          },
+          {
+            "key": "C",
+            "text": "Não, porque os sites conhecidos erram sempre"
+          },
+          {
+            "key": "D",
+            "text": "Não, é preciso ver se a página apoia a afirmação"
+          }
+        ],
+        "answer": "D",
+        "explanation": "No trabalho, as fontes parecem credíveis. O erro costuma estar no que se diz que elas dizem."
+      },
+      {
+        "placeholder": true,
+        "text": "A IA recomenda despedir uma equipa por baixa produtividade. Quem responde pela decisão?",
+        "options": [
+          {
+            "key": "A",
+            "text": "A IA que fez a análise"
+          },
+          {
+            "key": "B",
+            "text": "A pessoa que decide"
+          },
+          {
+            "key": "C",
+            "text": "A empresa que vendeu a IA"
+          },
+          {
+            "key": "D",
+            "text": "Ninguém, foi automático"
+          }
+        ],
+        "answer": "B",
+        "explanation": "Uma recomendação não é uma decisão. Quem decide tem de a conseguir explicar."
+      },
+      {
+        "placeholder": true,
+        "text": "Pedes uma cláusula de contrato à IA e ela cita um artigo de lei. O que fazes?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Usas, porque a linguagem é formal"
+          },
+          {
+            "key": "B",
+            "text": "Perguntas à IA se tem a certeza"
+          },
+          {
+            "key": "C",
+            "text": "Confirmas o artigo no texto oficial da lei"
+          },
+          {
+            "key": "D",
+            "text": "Retiras o número do artigo"
+          }
+        ],
+        "answer": "C",
+        "explanation": "A IA pode citar artigos que não existem ou que dizem outra coisa. O texto oficial tira a dúvida."
+      },
+      {
+        "placeholder": true,
+        "text": "Um gráfico gerado por IA mostra vendas a subir. O que verificas primeiro?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Se os valores batem certo com os dados de origem"
+          },
+          {
+            "key": "B",
+            "text": "Se as cores são as da empresa"
+          },
+          {
+            "key": "C",
+            "text": "Se o título é apelativo"
+          },
+          {
+            "key": "D",
+            "text": "Se cabe na apresentação"
+          }
+        ],
+        "answer": "A",
+        "explanation": "Um gráfico limpo pode mostrar números errados. Começa sempre pelos dados."
+      },
+      {
+        "placeholder": true,
+        "text": "Enviaste a um cliente um texto de IA com um erro. Qual é a melhor resposta?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Dizer que a culpa foi da IA"
+          },
+          {
+            "key": "B",
+            "text": "Esperar que ninguém repare"
+          },
+          {
+            "key": "C",
+            "text": "Enviar outro texto sem explicar"
+          },
+          {
+            "key": "D",
+            "text": "Reconhecer o erro e enviar a correção"
+          }
+        ],
+        "answer": "D",
+        "explanation": "O texto saiu em teu nome. Corrigir depressa protege mais a confiança do que esconder."
+      }
+    ]
+  }
+}
