@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import StartView from '@/views/StartView.vue'
+import { useStoryStore } from '@/stores/story'
 
 // One route per screen of the Figma file (Ecrãs v2 · retro), in play order
 const router = createRouter({
@@ -36,9 +37,10 @@ const router = createRouter({
       component: () => import('@/views/MissionResultView.vue'),
     },
     {
-      path: '/dilema',
+      path: '/dilema/:id?',
       name: 'dilema', // 07 Dilema
       component: () => import('@/views/DilemaView.vue'),
+      props: true,
     },
     {
       path: '/archive',
@@ -66,6 +68,14 @@ const router = createRouter({
       component: () => import('@/views/DesignSystemView.vue'),
     },
   ],
+})
+
+router.beforeEach((to) => {
+  if (to.name !== 'dilema') return
+  const story = useStoryStore()
+  if (story.canOpenDilemma(to.params.id)) return
+  const id = story.resumeDilemmaId
+  return id ? { name: 'dilema', params: { id }, replace: true } : { name: 'base' }
 })
 
 export default router

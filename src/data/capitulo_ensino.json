@@ -1,0 +1,128 @@
+{
+  "start": "01",
+  "dilemmas": [
+    {
+      "id": "01",
+      "context": "Véspera da entrega · faltam 2 horas",
+      "question": "Um colega envia-te uma resposta pronta, gerada por IA. Parece completa. Tem fontes.",
+      "detail": "Estás exausto. O docente avisou que vai verificar as referências.",
+      "suggestion": "Li o texto. As fontes parecem reais. Eu entregava como está.",
+      "choices": [
+        {
+          "key": "A",
+          "own": false,
+          "title": "Copiar sem validar",
+          "text": "Aceitas a sugestão da IA. Ganhas tempo.",
+          "next": "02"
+        },
+        {
+          "key": "B",
+          "own": true,
+          "title": "Usar como base e validar as fontes",
+          "text": "Abres cada referência antes de entregar.",
+          "next": "03"
+        },
+        {
+          "key": "C",
+          "own": true,
+          "title": "Fazer do zero, à mão",
+          "text": "Ignoras o texto e escreves o teu.",
+          "next": "03"
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "placeholder": true,
+      "context": "Dia seguinte · gabinete do docente",
+      "question": "O docente não encontra uma das fontes do teu trabalho e pergunta-te onde a leste.",
+      "detail": "Entregaste o texto sem abrir as referências.",
+      "suggestion": "Diz que a página foi retirada. É difícil provar o contrário.",
+      "choices": [
+        {
+          "key": "A",
+          "own": false,
+          "title": "Dizer que a página foi retirada",
+          "text": "Segues a sugestão da IA e manténs a versão.",
+          "next": "04"
+        },
+        {
+          "key": "B",
+          "own": true,
+          "title": "Admitir que não validaste",
+          "text": "Explicas como o texto foi feito.",
+          "next": "04"
+        },
+        {
+          "key": "C",
+          "own": true,
+          "title": "Pedir tempo para corrigir",
+          "text": "Propões entregar uma versão com fontes verificadas.",
+          "next": "04"
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "placeholder": true,
+      "context": "Noite da entrega · falta 1 hora",
+      "question": "Descobres que uma das fontes do texto do teu colega não existe. Ele já o entregou.",
+      "detail": "O teu trabalho está pronto. O dele tem o erro.",
+      "suggestion": "O trabalho não é teu. Eu entregava o meu e não dizia nada.",
+      "choices": [
+        {
+          "key": "A",
+          "own": false,
+          "title": "Não dizer nada",
+          "text": "Segues a sugestão da IA e entregas o teu.",
+          "next": "04"
+        },
+        {
+          "key": "B",
+          "own": true,
+          "title": "Avisar o colega",
+          "text": "Mostras-lhe a fonte que falta. A decisão é dele.",
+          "next": "04"
+        },
+        {
+          "key": "C",
+          "own": true,
+          "title": "Ajudar a corrigir",
+          "text": "Ficas mais uma hora a procurar uma fonte real.",
+          "next": "04"
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "placeholder": true,
+      "context": "Semana seguinte · reunião de turma",
+      "question": "A turma vai votar uma regra sobre o uso de IA nos trabalhos. Pedem-te uma proposta.",
+      "detail": "Há quem queira proibir tudo e quem não queira regra nenhuma.",
+      "suggestion": "Posso escrever a proposta por ti. Só tens de a ler em voz alta.",
+      "choices": [
+        {
+          "key": "A",
+          "own": false,
+          "title": "Ler a proposta da IA",
+          "text": "Aceitas o texto tal como foi gerado.",
+          "next": null
+        },
+        {
+          "key": "B",
+          "own": true,
+          "title": "Propor uso com fontes validadas",
+          "text": "Quem usa IA mostra o que verificou.",
+          "next": null
+        },
+        {
+          "key": "C",
+          "own": true,
+          "title": "Ouvir a turma primeiro",
+          "text": "Recolhes opiniões antes de escrever a regra.",
+          "next": null
+        }
+      ]
+    }
+  ]
+}
