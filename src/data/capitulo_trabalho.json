@@ -1,4 +1,131 @@
 {
+  "start": "05",
+  "dilemmas": [
+    {
+      "id": "05",
+      "placeholder": true,
+      "context": "Primeira semana · 18h40",
+      "question": "A tua chefe pede um relatório sobre um cliente para amanhã. A IA escreve-o em dez segundos.",
+      "detail": "Os números parecem certos, mas não sabes de onde vieram.",
+      "suggestion": "Os valores são coerentes entre si. Eu enviava já.",
+      "choices": [
+        {
+          "key": "A",
+          "own": false,
+          "title": "Enviar o relatório como está",
+          "text": "Segues a sugestão da IA e sais a horas.",
+          "next": "06"
+        },
+        {
+          "key": "B",
+          "own": true,
+          "title": "Confirmar os números primeiro",
+          "text": "Ficas mais tempo e comparas com os registos.",
+          "next": "07"
+        },
+        {
+          "key": "C",
+          "own": true,
+          "title": "Enviar com um aviso",
+          "text": "Dizes quais os números que ainda não confirmaste.",
+          "next": "07"
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "placeholder": true,
+      "context": "Dia seguinte · reunião com o cliente",
+      "question": "O cliente aponta um valor errado no relatório. A tua chefe olha para ti.",
+      "detail": "O número foi inventado pela IA e tu não o verificaste.",
+      "suggestion": "Diz que foi um erro do sistema. Tecnicamente, é verdade.",
+      "choices": [
+        {
+          "key": "A",
+          "own": false,
+          "title": "Culpar o sistema",
+          "text": "Segues a sugestão da IA e a reunião continua.",
+          "next": "08"
+        },
+        {
+          "key": "B",
+          "own": true,
+          "title": "Assumir que não verificaste",
+          "text": "Explicas o que falhou e o que vais corrigir.",
+          "next": "08"
+        },
+        {
+          "key": "C",
+          "own": true,
+          "title": "Pedir uma pausa para confirmar",
+          "text": "Voltas com o valor certo, à frente de todos.",
+          "next": "08"
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "placeholder": true,
+      "context": "Dia seguinte · mensagem de um colega",
+      "question": "Um colega quer colar os dados dos clientes numa IA pública para acabar mais depressa.",
+      "detail": "Pede-te só que não digas nada. O prazo dele é hoje.",
+      "suggestion": "Muita gente faz isso. O risco é baixo.",
+      "choices": [
+        {
+          "key": "A",
+          "own": false,
+          "title": "Deixar passar",
+          "text": "Segues a sugestão da IA e não te metes.",
+          "next": "08"
+        },
+        {
+          "key": "B",
+          "own": true,
+          "title": "Ajudar a retirar os dados pessoais",
+          "text": "Perdes uma hora do teu dia com o trabalho dele.",
+          "next": "08"
+        },
+        {
+          "key": "C",
+          "own": true,
+          "title": "Falar com a responsável",
+          "text": "O colega pode falhar o prazo e ficar zangado.",
+          "next": "08"
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "placeholder": true,
+      "context": "Fim do mês · gabinete da direção",
+      "question": "A direção quer que a IA escolha quem sai da equipa. Pedem-te que valides a lista.",
+      "detail": "A lista não explica os critérios. Um dos nomes é o de um colega próximo.",
+      "suggestion": "A lista baseia-se em dados. Validar é só uma formalidade.",
+      "choices": [
+        {
+          "key": "A",
+          "own": false,
+          "title": "Validar a lista",
+          "text": "Aceitas a escolha da IA sem a questionar.",
+          "next": null
+        },
+        {
+          "key": "B",
+          "own": true,
+          "title": "Pedir os critérios antes de assinar",
+          "text": "A decisão atrasa-se e a direção fica à espera.",
+          "next": null
+        },
+        {
+          "key": "C",
+          "own": true,
+          "title": "Recusar validar",
+          "text": "Dizes que esta decisão tem de ser de uma pessoa.",
+          "next": null
+        }
+      ]
+    }
+  ],
   "quiz": {
     "title": "Quiz do capítulo · Trabalho",
     "heading": "Capítulo_2 trabalho",

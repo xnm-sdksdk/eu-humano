@@ -6,7 +6,7 @@ import BaseIcon from '@/components/atoms/BaseIcon.vue'
 import KeyCap from '@/components/atoms/KeyCap.vue'
 import AppWindow from '@/components/organisms/AppWindow.vue'
 import GameScreen from '@/components/templates/GameScreen.vue'
-import { useStoryStore } from '@/stores/story'
+import { CHAPTERS, chapterOfDilemma, useStoryStore } from '@/stores/story'
 
 const props = defineProps({
   id: { type: String, required: true },
@@ -16,6 +16,10 @@ const router = useRouter()
 const story = useStoryStore()
 
 const dilemma = computed(() => story.dilemmaById(props.id))
+const chapterLabel = computed(() => {
+  const { level, label } = CHAPTERS[chapterOfDilemma(props.id)]
+  return `Capítulo ${level} · ${label}`
+})
 const previousId = computed(() => story.previousDilemmaId(props.id))
 const ownRate = computed(() => (story.ownDecisionRate === null ? '—' : `${story.ownDecisionRate}%`))
 
@@ -46,7 +50,7 @@ const titleGlow = 'text-shadow-red-glow'
 </script>
 
 <template>
-  <GameScreen :context="`Dilema · Nó ${id}`">
+  <GameScreen :chapter="chapterLabel" :context="`Dilema · Nó ${id}`">
     <h1 class="sr-only">Dilema, nó {{ id }}</h1>
 
     <div class="flex min-h-0 flex-1 flex-col px-40 py-8">

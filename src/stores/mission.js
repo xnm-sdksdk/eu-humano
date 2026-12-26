@@ -1,4 +1,5 @@
 import { defineStore } from 'pinia'
+import { useStoryStore } from './story'
 import ensino from '@/data/capitulo_ensino.json'
 import trabalho from '@/data/capitulo_trabalho.json'
 import final from '@/data/quiz_final.json'
@@ -60,6 +61,8 @@ export const useMissionStore = defineStore('mission', {
         completeMission(id) { },
         submitQuiz(id, correct) {
             this.quizResults[id] = Math.max(correct, this.quizResults[id] ?? 0)
+            const story = useStoryStore()
+            if (id === story.currentChapter && this.quizResult(id).passed) story.advanceChapter()
         }
     },
     persist: true
