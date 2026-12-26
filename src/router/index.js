@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import StartView from '@/views/StartView.vue'
+import { useMissionStore } from '@/stores/mission'
 import { useStoryStore } from '@/stores/story'
 
 // One route per screen of the Figma file (Ecrãs v2 · retro), in play order
@@ -48,9 +49,10 @@ const router = createRouter({
       component: () => import('@/views/ArchiveView.vue'),
     },
     {
-      path: '/quiz',
+      path: '/quiz/:id?',
       name: 'quiz', // 09 Quiz do capítulo
       component: () => import('@/views/QuizView.vue'),
+      props: true,
     },
     {
       path: '/rank',
@@ -76,6 +78,13 @@ router.beforeEach((to) => {
   if (story.canOpenDilemma(to.params.id)) return
   const id = story.resumeDilemmaId
   return id ? { name: 'dilema', params: { id }, replace: true } : { name: 'base' }
+})
+
+router.beforeEach((to) => {
+  if (to.name !== 'quiz') return
+  const mission = useMissionStore()
+  if (mission.canOpenQuiz(to.params.id)) return
+  return { name: 'quiz', params: { id: mission.currentQuizId }, replace: true }
 })
 
 export default router

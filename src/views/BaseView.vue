@@ -9,6 +9,22 @@ import StatRow from '@/components/molecules/StatRow.vue'
 import TabList from '@/components/molecules/TabList.vue'
 import AppWindow from '@/components/organisms/AppWindow.vue'
 import GameScreen from '@/components/templates/GameScreen.vue'
+import { QUIZZES, useMissionStore } from '@/stores/mission'
+
+const mission = useMissionStore()
+
+const quizRow = (id, number, lockedMeta = '') => {
+  const result = mission.quizResult(id)
+  const open = mission.canOpenQuiz(id)
+  const score = result && `${result.rate}% · ${result.correct} de ${result.total} certas`
+  return {
+    number,
+    title: QUIZZES[id].title,
+    meta: score ?? (open ? `${QUIZZES[id].questions.length} perguntas` : lockedMeta),
+    state: result?.passed ? 'done' : open ? 'current' : 'locked',
+    to: `/quiz/${id}`,
+  }
+}
 
 const STATS = [
   { label: 'Precisão', hint: 'acertos nas afirmações', value: '82%' },
@@ -26,7 +42,7 @@ const RANK_BLOCKS = [
   'bg-line-strong',
 ]
 
-const CHAPTERS = [
+const CHAPTERS = computed(() => [
   {
     id: 'ensino',
     label: 'Capítulo 1 · Ensino',
@@ -54,19 +70,21 @@ const CHAPTERS = [
         meta: 'requer 1 500 pts',
         state: 'locked',
       },
-      {
-        number: 'Q',
-        title: 'Quiz do capítulo · Ensino',
-        meta: 'conclui as 4 missões',
-        state: 'locked',
-      },
+      quizRow('ensino', 'Q'),
     ],
   },
-  { id: 'trabalho', label: 'Capítulo 2 · Trabalho', locked: true },
-]
+  {
+    id: 'trabalho',
+    label: 'Capítulo 2 · Trabalho',
+    locked: !mission.canOpenQuiz('trabalho'),
+    title: 'Fontes credíveis e erros escondidos',
+    intro: 'Passa o quiz do capítulo com 70% ou mais para desbloquear o quiz final.',
+    missions: [quizRow('trabalho', 'Q'), quizRow('final', 'F', 'passa o quiz do Trabalho')],
+  },
+])
 
 const activeId = ref('ensino')
-const chapter = computed(() => CHAPTERS.find((c) => c.id === activeId.value))
+const chapter = computed(() => CHAPTERS.value.find((c) => c.id === activeId.value))
 </script>
 
 <template>
@@ -114,7 +132,11 @@ const chapter = computed(() => CHAPTERS.find((c) => c.id === activeId.value))
       </AppWindow>
 
       <!-- Chapter missions -->
-      <AppWindow title="Missões" subtitle="Capítulo_1" class="min-w-0 flex-1">
+      <AppWindow
+        title="Missões"
+        :subtitle="activeId === 'ensino' ? 'Capítulo_1' : 'Capítulo_2'"
+        class="min-w-0 flex-1"
+      >
         <div class="flex flex-col gap-6 px-3 py-1">
           <TabList label="Capítulos" class="gap-2!">
             <BaseTab

@@ -1,14 +1,17 @@
 <script setup>
-import { nextTick, onBeforeUnmount, onMounted, useTemplateRef } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, useTemplateRef } from 'vue'
 import { useRouter } from 'vue-router'
 import BaseButton from '@/components/atoms/BaseButton.vue'
 import BaseIcon from '@/components/atoms/BaseIcon.vue'
 import AppWindow from '@/components/organisms/AppWindow.vue'
 import RankLadder from '@/components/screens/rank/RankLadder.vue'
 import GameScreen from '@/components/templates/GameScreen.vue'
+import { useMissionStore } from '@/stores/mission'
 
 const router = useRouter()
 const dialog = useTemplateRef('dialog')
+const mission = useMissionStore()
+const quiz = computed(() => mission.quizResult('ensino'))
 
 const UNLOCKS = [
   { title: 'Capítulo 2 · Trabalho', meta: '4 missões novas', icon: 'unlock' },
@@ -53,8 +56,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
       >
         <AppWindow title="Promoção" subtitle="Ordem do recrutador" closable @close="toProfile">
           <div class="flex flex-col gap-7 px-5 py-3">
-            <p class="text-text-muted mono-meta">
-              Quiz do Ensino: 7 de 8 certas · capítulo concluído
+            <p v-if="quiz" class="text-text-muted mono-meta">
+              Quiz do Ensino: {{ quiz.correct }} de {{ quiz.total }} certas · capítulo concluído
             </p>
 
             <h1 id="rank-title" class="flex flex-col gap-2">

@@ -1,17 +1,32 @@
 <script setup>
+import { computed } from 'vue'
 import BaseIcon from '@/components/atoms/BaseIcon.vue'
 import AbilityRow from '@/components/molecules/AbilityRow.vue'
 import AppWindow from '@/components/organisms/AppWindow.vue'
 import HallucinationChart from '@/components/screens/profile/HallucinationChart.vue'
 import RankLadder from '@/components/screens/rank/RankLadder.vue'
 import GameScreen from '@/components/templates/GameScreen.vue'
+import { useMissionStore } from '@/stores/mission'
 
-const KPIS = [
+const mission = useMissionStore()
+
+const quizKpi = (label, id) => {
+  const result = mission.quizResult(id)
+  return {
+    label,
+    value: result ? `${result.rate}%` : '—',
+    note: result ? `${result.correct} de ${result.total} certas` : 'por fazer',
+  }
+}
+
+const KPIS = computed(() => [
   { label: 'Precisão', value: '81%', note: '+4 pts vs Ensino a meio' },
   { label: 'Taxa de verificação', value: '75%', note: 'meta 80% no Trabalho' },
   { label: 'Decisões próprias', value: '67%', note: 'meta 60%' },
-  { label: 'Quiz do Ensino', value: '88%', note: '7 de 8 certas' },
-]
+  quizKpi('Quiz do Ensino', 'ensino'),
+  quizKpi('Quiz do Trabalho', 'trabalho'),
+  quizKpi('Quiz final', 'final'),
+])
 
 const HALLUCINATION = [
   { label: 'início', value: 60 },
@@ -72,7 +87,7 @@ const glow = 'text-shadow-red-glow'
             <RankLadder :current="1" class="w-[560px]" />
           </div>
 
-          <dl class="grid grid-cols-4 divide-x divide-line-hair border border-line-hair">
+          <dl class="grid grid-cols-3 divide-x divide-line-hair border border-line-hair">
             <div v-for="kpi in KPIS" :key="kpi.label" class="flex flex-col gap-1 px-5 py-4">
               <dt class="text-text-muted mono-meta">{{ kpi.label }}</dt>
               <dd class="text-red-text display-m" :class="glow">{{ kpi.value }}</dd>
