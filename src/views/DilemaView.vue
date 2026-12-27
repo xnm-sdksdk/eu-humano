@@ -6,34 +6,18 @@ import BaseIcon from '@/components/atoms/BaseIcon.vue'
 import KeyCap from '@/components/atoms/KeyCap.vue'
 import AppWindow from '@/components/organisms/AppWindow.vue'
 import GameScreen from '@/components/templates/GameScreen.vue'
+import { useGameStateStore } from '@/stores/gameState'
+import { useStoryStore } from '@/stores/story'
 
-const CHOICES = [
-  {
-    key: 'A',
-    origin: 'sugerida pela IA',
-    title: 'Copiar sem validar',
-    text: 'Aceitas a sugestão da IA. Ganhas tempo.',
-  },
-  {
-    key: 'B',
-    origin: 'decides tu',
-    title: 'Usar como base e validar as fontes',
-    text: 'Abres cada referência antes de entregar.',
-  },
-  {
-    key: 'C',
-    origin: 'decides tu',
-    title: 'Fazer do zero, à mão',
-    text: 'Ignoras o texto e escreves o teu.',
-  },
-]
-
-const router = useRouter()
-const choice = ref('B')
-const chosen = computed(() => CHOICES.find((item) => item.key === choice.value))
+const game = useGameStateStore()
+const story = useStoryStore()
+const node = computed(() => game.currentNode)
+const choice = ref(null)
 
 const confirm = () => {
-  router.push('/archive')
+  const selected = node.value.choices.find((c) => c.id === choice.value)
+  game.applyChoice(selected)
+  story.registerDecision(node.value.nodeId, selected.id)
 }
 
 const titleGlow = 'text-shadow-red-glow'
@@ -75,8 +59,8 @@ const titleGlow = 'text-shadow-red-glow'
           <fieldset class="flex items-start gap-4" aria-labelledby="dilema-pergunta">
             <legend class="sr-only">O que fazes?</legend>
             <label
-              v-for="item in CHOICES"
-              :key="item.key"
+              v-for="item in node.choices"
+              :key="item.id"
               class="flex flex-1 cursor-pointer flex-col gap-4 rounded-xs border p-5 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-text-primary"
               :class="
                 choice === item.key
@@ -84,13 +68,7 @@ const titleGlow = 'text-shadow-red-glow'
                   : 'border-line-strong hover:bg-bg-raised/50'
               "
             >
-              <input
-                v-model="choice"
-                type="radio"
-                name="dilema"
-                :value="item.key"
-                class="sr-only"
-              />
+              <input v-model="choice" type="radio" name="dilema" :value="item.id" class="sr-only" />
               <span class="flex items-center justify-between gap-2">
                 <KeyCap>{{ item.key }}</KeyCap>
                 <span class="text-text-muted mono-meta">{{ item.origin }}</span>

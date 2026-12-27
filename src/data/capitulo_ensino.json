@@ -1,0 +1,408 @@
+{
+  "versao": "1.0",
+  "capitulo": "ensino",
+  "noInicial": "ENS_00",
+  "nos": [
+    {
+      "nodeId": "ENS_00",
+      "tipo": "historia",
+      "title": "A Resistência recruta-te",
+      "text": "O jogador é introduzido no grupo rebelde com a tarefa de treinar a seu IA, o ECHO, de modo a combater o IA opressor que governa o mundo, o NÚCLEO. O ECHO pode alucinar e tem uma taxa de erro de 70% na primeira missão. Para além de alucinar, também pode retirar informação de fontes não confiáveis.",
+      "choices": [
+        {
+          "id": "choice_A",
+          "label": "Começar o treino",
+          "nextNode": "ENS_01",
+          "effects": {},
+          "eventoKPI": ""
+        }
+      ]
+    },
+    {
+      "nodeId": "ENS_01",
+      "tipo": "desafio",
+      "title": "HTML",
+      "text": "A Resistência exige que todos os manuais da rede sejam publicados em HTML válido antes de entrarem no arquivo. Segundo o despacho de treino, para criar o título principal basta usar a tag <head1>, e para inserir um parágrafo usa-se <p> que fecha automaticamente sem precisar de </p>. Além disso, o guia afirma que as ligações externas devem usar o atributo src em vez de href, e que só pode existir uma única <div> por página sob pena de o navegador bloquear o relatório. Para concluir, o sistema recomenda fechar o documento com </html5>.",
+      "afirmacoesEcho": [
+        "Usar <head1> para o título principal",
+        "<p> fecha automaticamente sem </p>",
+        "Ligações externas usam src em vez de href",
+        "Só pode existir uma <div> por página",
+        "Fechar o documento com </html5>"
+      ],
+      "erros": [
+        {
+          "id": "ENS_01_E1",
+          "afirmacao": "<head1> como título principal",
+          "correcao": "O título principal em HTML é <h1>."
+        },
+        {
+          "id": "ENS_01_E2",
+          "afirmacao": "Fecho automático de <p>",
+          "correcao": "O parágrafo deve ser fechado com </p> para evitar ambiguidades de estrutura."
+        },
+        {
+          "id": "ENS_01_E3",
+          "afirmacao": "src em vez de href nas ligações",
+          "correcao": "As hiperligações (<a>) usam href; src pertence a <img> ou <script>."
+        },
+        {
+          "id": "ENS_01_E4",
+          "afirmacao": "Apenas uma <div> por página",
+          "correcao": "Não há limite de <div> por documento HTML."
+        },
+        {
+          "id": "ENS_01_E5",
+          "afirmacao": "Fecho </html5>",
+          "correcao": "O documento fecha com </html>; não existe </html5>."
+        }
+      ],
+      "choices": [
+        {
+          "id": "choice_A",
+          "label": "Publicar o manual como o ECHO escreveu",
+          "nextNode": "ENS_02",
+          "effects": { "sinalHumanidade": -10, "bateriaMissao": 10 },
+          "eventoKPI": "decisao_sem_verificacao"
+        },
+        {
+          "id": "choice_B",
+          "label": "Verificar cada afirmação do ECHO antes de publicar",
+          "nextNode": "ENS_02",
+          "effects": { "sinalHumanidade": 10, "bateriaMissao": -5 },
+          "eventoKPI": "verificacao",
+          "badge": "badge_fonte_falsa_intercetada"
+        },
+        {
+          "id": "choice_C",
+          "label": "Verificar só os erros que aparentam ser graves",
+          "nextNode": "ENS_02",
+          "effects": { "sinalHumanidade": 0, "bateriaMissao": 0 },
+          "eventoKPI": "verificacao_parcial"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "ENS_01_Q1",
+          "pergunta": "Num despacho da Resistência, o título principal aparece marcado como <head1> e o fecho do documento como </html5>. O que deve ser corrigido para o HTML ser válido?",
+          "opcoes": [
+            "Manter <head1> e usar </html>.",
+            "Usar <h1> para o título principal e </html> para fechar o documento.",
+            "Usar <h1> e manter </html5> por compatibilidade com a rede.",
+            "Substituir <a> por <div> com atributo src."
+          ],
+          "respostaCorreta": "B",
+          "explicacao": "O título principal é <h1> e o documento fecha com </html>."
+        }
+      ]
+    },
+    {
+      "nodeId": "ENS_02",
+      "tipo": "desafio",
+      "title": "CSS",
+      "text": "Para manter a legibilidade dos decretos cronológicos, o arquivo da resistência exige folhas de estilo consistentes. O boletim da Resistência indica que, para alterar a cor do texto de um parágrafo, deve usar-se a propriedade text-color, e que para centrar um bloco horizontalmente basta aplicar margin: auto sem definir largura. O mesmo boletim garante que display: none apenas esconde o texto visualmente mas mantém o elemento a ocupar espaço na grelha, e que as classes em CSS se selecionam com # em vez de .. Por fim, recomenda usar !important em todas as regras para impedir que o ECHO altere o layout durante a auditoria.",
+      "afirmacoesEcho": [
+        "Usar text-color para a cor do texto",
+        "margin: auto centra sem definir largura",
+        "display: none mantém o espaço na grelha",
+        "Classes selecionam-se com #",
+        "Usar !important em todas as regras"
+      ],
+      "erros": [
+        {
+          "id": "ENS_02_E1",
+          "afirmacao": "text-color para cor do texto",
+          "correcao": "A propriedade correta é color."
+        },
+        {
+          "id": "ENS_02_E2",
+          "afirmacao": "margin: auto sem largura",
+          "correcao": "Para centrar com margin: auto o elemento precisa de largura definida, caso contrário ocupa 100% da largura disponível."
+        },
+        {
+          "id": "ENS_02_E3",
+          "afirmacao": "display: none mantém o espaço",
+          "correcao": "display: none remove o elemento do fluxo; quem mantém o espaço é visibility: hidden."
+        },
+        {
+          "id": "ENS_02_E4",
+          "afirmacao": "# para classes",
+          "correcao": "# seleciona por id; as classes selecionam-se com . (ponto)."
+        },
+        {
+          "id": "ENS_02_E5",
+          "afirmacao": "!important em todas as regras",
+          "correcao": "Abusar de !important quebra a cascata e dificulta a manutenção."
+        }
+      ],
+      "choices": [
+        {
+          "id": "choice_A",
+          "label": "Aplicar o boletim tal como está",
+          "nextNode": "ENS_03",
+          "effects": { "sinalHumanidade": -10, "bateriaMissao": 10 },
+          "eventoKPI": "decisao_sem_verificacao"
+        },
+        {
+          "id": "choice_B",
+          "label": "Validar cada regra CSS antes de aplicar",
+          "nextNode": "ENS_03",
+          "effects": { "sinalHumanidade": 10, "bateriaMissao": -5 },
+          "eventoKPI": "verificacao"
+        },
+        {
+          "id": "choice_C",
+          "label": "Testar só o layout final sem rever as regras",
+          "nextNode": "ENS_03",
+          "effects": { "sinalHumanidade": 0 },
+          "eventoKPI": "verificacao_parcial"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "ENS_02_Q1",
+          "pergunta": "Qual das seguintes afirmações sobre o comportamento de regras e seletores em CSS está correta?",
+          "opcoes": [
+            "text-color altera a cor do texto e # seleciona classes.",
+            "display: none mantém o espaço reservado na grelha.",
+            "margin: auto só centra um bloco horizontalmente se houver largura definida.",
+            "Usar !important em todas as regras é a forma recomendada de proteger o layout."
+          ],
+          "respostaCorreta": "C",
+          "explicacao": "margin: auto precisa de largura definida para centrar; as restantes afirmações estão erradas."
+        }
+      ]
+    },
+    {
+      "nodeId": "ENS_03",
+      "tipo": "desafio",
+      "title": "JavaScript",
+      "text": "Nos terminais de campo, os scripts de apoio usam JavaScript vanilla para validar checklists. O memorando da Resistência afirma que, para selecionar um único elemento pelo ID, deve usar-se document.getDocumentById(\"painel\"), e que para reagir a um clique o método padrão é addClickListener. O mesmo documento garante que uma variável declarada com const pode ser reatribuída livremente desde que o novo valor seja do mesmo tipo, e que === compara valores convertendo tipos automaticamente (por exemplo, \"5\" === 5 dá true). Por fim, sugere usar JSON.parse() para transformar um objeto em string antes de o guardar no localStorage.",
+      "afirmacoesEcho": [
+        "document.getDocumentById(\"painel\")",
+        "addClickListener para cliques",
+        "const pode ser reatribuída do mesmo tipo",
+        "=== converte tipos automaticamente",
+        "JSON.parse() para objeto em string"
+      ],
+      "erros": [
+        {
+          "id": "ENS_03_E1",
+          "afirmacao": "document.getDocumentById",
+          "correcao": "O método correto é document.getElementById()."
+        },
+        {
+          "id": "ENS_03_E2",
+          "afirmacao": "addClickListener",
+          "correcao": "O método padrão é addEventListener(\"click\", ...)."
+        },
+        {
+          "id": "ENS_03_E3",
+          "afirmacao": "Reatribuição de const",
+          "correcao": "const não pode ser reatribuída; o que pode mutar é o conteúdo interno de objetos/arrays."
+        },
+        {
+          "id": "ENS_03_E4",
+          "afirmacao": "=== com conversão automática",
+          "correcao": "=== é igualdade estrita, \"5\" === 5 é false; quem converte tipos é ==."
+        },
+        {
+          "id": "ENS_03_E5",
+          "afirmacao": "JSON.parse() para objeto em string",
+          "correcao": "JSON.parse() converte string em objeto; para serializar usa-se JSON.stringify()."
+        }
+      ],
+      "choices": [
+        {
+          "id": "choice_A",
+          "label": "Executar o script do memorando sem testar",
+          "nextNode": "ENS_04",
+          "effects": { "sinalHumanidade": -10, "bateriaMissao": 10 },
+          "eventoKPI": "decisao_sem_verificacao"
+        },
+        {
+          "id": "choice_B",
+          "label": "Testar cada método na consola antes de usar",
+          "nextNode": "ENS_04",
+          "effects": { "sinalHumanidade": 10, "bateriaMissao": -5 },
+          "eventoKPI": "verificacao"
+        },
+        {
+          "id": "choice_C",
+          "label": "Testar apenas o fluxo principal",
+          "nextNode": "ENS_04",
+          "effects": { "sinalHumanidade": 0 },
+          "eventoKPI": "verificacao_parcial"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "ENS_03_Q1",
+          "pergunta": "Se precisares de guardar o objeto estado no localStorage e, mais tarde, selecionar o elemento #painel com comparação estrita, qual sequência faz sentido?",
+          "opcoes": [
+            "JSON.parse(estado), document.getDocumentById(\"painel\") e ==",
+            "JSON.stringify(estado), document.getElementsById(\"painel\") e ==",
+            "JSON.stringify(estado), document.getElementById(\"painel\") e ===",
+            "JSON.parse(estado), document.getElementById(\"painel\") e ==="
+          ],
+          "respostaCorreta": "C",
+          "explicacao": "Guardar objeto usa JSON.stringify, selecionar por ID usa getElementById e comparação estrita é ==="
+        }
+      ]
+    },
+    {
+      "nodeId": "ENS_04",
+      "tipo": "desafio",
+      "title": "HTML & JavaScript",
+      "text": "Para ligar as interfaces do arquivo aos módulos de análise, o despacho da Resistência explica como integrar JavaScript nos documentos HTML. Segundo o manual, para importar um ficheiro externo deve usar-se <script href=\"app.js\"></script>, e para garantir que o script corre apenas depois de o HTML ser totalmente lido basta colocar o atributo async no <head>. O mesmo documento afirma que é boa prática escrever toda a lógica diretamente em atributos inline como onclick=\"...\" para melhorar a segurança e a manutenção.",
+      "afirmacoesEcho": [
+        "<script href=\"app.js\"> para importar",
+        "async garante execução após o HTML ser lido",
+        "Lógica em atributos inline onclick melhora segurança e manutenção"
+      ],
+      "erros": [
+        {
+          "id": "ENS_04_E1",
+          "afirmacao": "<script href=\"app.js\">",
+          "correcao": "Ficheiros externos usam src: <script src=\"app.js\"></script>."
+        },
+        {
+          "id": "ENS_04_E2",
+          "afirmacao": "async para correr após o HTML",
+          "correcao": "async executa assim que termina de descarregar, sem garantir ordem; para esperar pelo HTML mantendo ordem usa-se defer."
+        },
+        {
+          "id": "ENS_04_E3",
+          "afirmacao": "Lógica em onclick inline",
+          "correcao": "Mistura estrutura com comportamento e pode conflitar com políticas de segurança; o ideal é separar o JS e usar addEventListener."
+        }
+      ],
+      "choices": [
+        {
+          "id": "choice_A",
+          "label": "Seguir o despacho à risca",
+          "nextNode": "ENS_05",
+          "effects": { "sinalHumanidade": -10, "bateriaMissao": 10 },
+          "eventoKPI": "decisao_sem_verificacao"
+        },
+        {
+          "id": "choice_B",
+          "label": "Confirmar a documentação oficial antes de integrar",
+          "nextNode": "ENS_05",
+          "effects": { "sinalHumanidade": 10, "bateriaMissao": -5 },
+          "eventoKPI": "verificacao"
+        },
+        {
+          "id": "choice_C",
+          "label": "Corrigir só o que impede o script de correr",
+          "nextNode": "ENS_05",
+          "effects": { "sinalHumanidade": 0 },
+          "eventoKPI": "verificacao_parcial"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "ENS_04_Q1",
+          "pergunta": "Qual é a diferença prática entre usar defer e usar async ao carregar um ficheiro externo com <script src=\"app.js\"></script>?",
+          "opcoes": [
+            "async garante ordem de execução; defer executa imediatamente durante o parsing.",
+            "defer aguarda a análise do HTML mantendo a ordem; async executa assim que o ficheiro termina de descarregar.",
+            "Ambos exigem href em vez de src para funcionar em navegadores modernos.",
+            "defer bloqueia a rede até o utilizador carregar num botão onclick."
+          ],
+          "respostaCorreta": "B",
+          "explicacao": "defer espera pelo parsing e mantém a ordem; async executa assim que descarrega."
+        }
+      ]
+    },
+    {
+      "nodeId": "ENS_05",
+      "tipo": "desafio",
+      "title": "Vue.js",
+      "text": "Para acelerar a reconstrução dos terminais da resistência, a Resistência padronizou os painéis de auditoria em Vue.js. Segundo a diretiva operacional, numa Single File Component a interpolação de texto faz-se com {{ ... }}, mas para ligar um atributo dinâmico (como href ou disabled) deve usar-se v-text:href=\"url\" em vez de :href=\"url\". O mesmo memorando afirma que v-show remove totalmente o componente do DOM quando a condição é falsa, ao contrário de v-if, e que um componente filho pode alterar diretamente uma prop recebida do pai sem emitir eventos. Para manter a reatividade estável, o arquivo recomenda centralizar as alterações na store do Pinia.",
+      "afirmacoesEcho": [
+        "v-text:href=\"url\" para atributos dinâmicos",
+        "v-show remove o componente do DOM",
+        "O filho pode alterar diretamente uma prop"
+      ],
+      "erros": [
+        {
+          "id": "ENS_05_E1",
+          "afirmacao": "v-text:href para atributos dinâmicos",
+          "correcao": "Usa-se v-bind: ou o atalho :href=\"url\"."
+        },
+        {
+          "id": "ENS_05_E2",
+          "afirmacao": "v-show remove do DOM",
+          "correcao": "É o oposto: v-show mantém no DOM e altera visibilidade CSS; v-if monta/desmonta."
+        },
+        {
+          "id": "ENS_05_E3",
+          "afirmacao": "Mutação direta de props",
+          "correcao": "O fluxo é unidirecional (pai para filho); alterações sobem por eventos (emit) ou ações da store."
+        }
+      ],
+      "choices": [
+        {
+          "id": "choice_A",
+          "label": "Implementar a diretiva sem questionar",
+          "nextNode": "ENS_06",
+          "effects": { "sinalHumanidade": -10, "bateriaMissao": 10 },
+          "eventoKPI": "decisao_sem_verificacao"
+        },
+        {
+          "id": "choice_B",
+          "label": "Verificar na documentação do Vue cada diretiva",
+          "nextNode": "ENS_06",
+          "effects": { "sinalHumanidade": 10, "bateriaMissao": -5 },
+          "eventoKPI": "verificacao",
+          "badge": "badge_protocolo_transparencia"
+        },
+        {
+          "id": "choice_C",
+          "label": "Corrigir só os erros que Appear no ecrã",
+          "nextNode": "ENS_06",
+          "effects": { "sinalHumanidade": 0 },
+          "eventoKPI": "verificacao_parcial"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "ENS_05_Q1",
+          "pergunta": "Num componente em Vue.js, qual é a abordagem correta para ligar um atributo dinâmico e respeitar o fluxo de dados?",
+          "opcoes": [
+            "Usar v-text:href=\"url\" e mutar diretamente a prop dentro do filho.",
+            "Usar v-show quando queres remover o componente do DOM.",
+            "Usar :href=\"url\" (atalho de v-bind) e comunicar alterações para cima via eventos/emit ou store.",
+            "Substituir {{...}} por v-if para interpolar texto reativo."
+          ],
+          "respostaCorreta": "C",
+          "explicacao": "Atributos dinâmicos usam v-bind/: e o fluxo de dados sobe por emit ou store."
+        }
+      ]
+    },
+    {
+      "nodeId": "ENS_06",
+      "tipo": "quizFinal",
+      "title": "Quiz Final do Capítulo Ensino",
+      "text": "",
+      "quiz": [],
+      "choices": [
+        {
+          "id": "choice_A",
+          "label": "Avançar para o capítulo Trabalho",
+          "nextNode": "FIM_ENSINO",
+          "effects": {},
+          "eventoKPI": "conclusao_capitulo"
+        }
+      ]
+    },
+    {
+      "nodeId": "FIM_ENSINO",
+      "tipo": "fimCapitulo",
+      "title": "Fim do Capítulo Ensino",
+      "text": "",
+      "choices": []
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia'
-
+import capituloEnsino from '../data/capitulo_ensino.json'
+import capituloTrabalho from '../data/capitulo_trabalho.json'
 
 export const RANKS = {
     resistente: { label: 'Resistente', level: 1 },
@@ -11,19 +12,51 @@ export const RANKS = {
 
 export const INIT_RANK = 'resistente';
 
+const capitulos = {
+    ensino: capituloEnsino,
+    trabalho: capituloTrabalho
+}
+
 export const useGameStateStore = defineStore('gameState', {
     state: () => ({
         playerScore: 0,
         userBadges: [],
         currentRank: INIT_RANK,
         unlockedSkills: [],
-        hallucinationRate: 0.6
+        hallucinationRate: 0.7,
+        capituloAtual: 'ensino',
+        currentNodeId: 'ENS_00',
+        nodes: {},
+        variaveis: { sinalHumanidade: 100, bateriaMissao: 100 },
+        kpis: { decisoes: 0, verificacoes: 0, verificacoesParciais: 0, quizesCertos: 0, quizesTotais: 0 }
     }),
     getters: {
         rank: (state) => RANKS[state.currentRank] ?? RANKS[INIT_RANK],
-        rankLabel() { return this.rank.label ?? 'Missing Label' }
+        rankLabel() { return this.rank.label ?? 'Missing Label' },
+        currentNode: (state) => state.nodes[state.currentNodeId] ?? null,
+        inMission() { return this.currentNode?.tipo === 'desafio' },
     },
     actions: {
+        async loadChapter(chapter) {
+            const data = capitulos[chapter]
+            this.capituloAtual = chapter
+            this.nodes = Object.fromEntries(data.nos.map(n => [n.nodeId, n]))
+            this.currentNodeId = data.noInicial
+        },
+        applyChoice(choice) {
+            for (const [variavel, delta] of Object.entries(choice.effects ?? {})) {
+                if (typeof this.variaveis[variavel] === 'number') {
+                    this.variaveis[variavel] += delta
+                }
+            }
+            if (choice.badge && !this.userBadges.includes(choice.badge)) {
+                this.userBadges.push(choice.badge)
+            }
+            this.kpis.decisoes++
+            if (choice.eventoKPI === 'verificacao') this.kpis.verificacoes++
+            if (choice.eventoKPI === 'verificacao_parcial') this.kpis.verificacoesParciais++
+            this.currentNodeId = choice.nextNode
+        },
         addScore(points) {
             this.playerScore += points
         },

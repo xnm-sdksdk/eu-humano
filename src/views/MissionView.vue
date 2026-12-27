@@ -10,7 +10,27 @@ import AppWindow from '@/components/organisms/AppWindow.vue'
 import ClaimCard from '@/components/screens/mission/ClaimCard.vue'
 import SegmentBar from '@/components/screens/mission/SegmentBar.vue'
 import GameScreen from '@/components/templates/GameScreen.vue'
+import { useMissionStore } from '@/stores/mission'
+import { useGameStateStore } from '@/stores/gameState'
+import { useRouter } from 'vue-router'
 
+const missionStore = useMissionStore()
+const game = useGameStateStore()
+const router = useRouter()
+
+const submit = () => {
+  if (Object.values(verdicts.value).some((v) => v === null)) return
+
+  const resultado = {
+    missao: 3,
+    veredicts: { ...verdicts.value },
+  }
+
+  missionStore.completeMission(resultado)
+  game.kpis.missoesConcluidas++
+
+  router.push('/mission/result')
+}
 const glow = '[text-shadow:0_0_12px_rgb(255_42_31/0.6)]'
 
 // Verdicts of claims 01 and 02 are already settled; 03 and 04 are the player's to classify
@@ -174,7 +194,7 @@ const scale = [0, 20, 40, 60, 80, 100]
                 Marca expressões com o rato
                 <KeyCap>V</KeyCap> válida <KeyCap>A</KeyCap> alucinação
               </p>
-              <BaseButton icon="arrow-right" to="/mission/result">Submeter análise</BaseButton>
+              <BaseButton icon="arrow-right" @click="submit"> Submeter análise </BaseButton>
             </footer>
           </div>
         </AppWindow>

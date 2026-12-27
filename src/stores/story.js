@@ -17,11 +17,18 @@ export const useStoryStore = defineStore('story', {
         onboardingDone: false
     }),
     getters: {
-        ownDecisionRate() { }
+        ownDecisionRate() {
+            if (!this.decisions.length) return 0
+            return this.decisions.filter(d => d.ownDecision).length / this.decisions.length
+        }
     },
     actions: {
-        registerDecision(dilemmaId, ownDecision) { },
-        advanceChapter() { },
+        registerDecision(dilemmaId, ownDecision) {
+            this.decisions.push({ dilemmaId, ownDecision, chapter: this.currentChapter })
+        },
+        advanceChapter() {
+            this.currentChapter = 'trabalho'
+        },
         checkClearance(missionId) { },
         completeOnboarding() { this.onboardingDone = true }
     },

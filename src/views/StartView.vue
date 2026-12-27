@@ -108,7 +108,6 @@ onBeforeUnmount(() => {
             Junta-te à resistência e treina uma IA que ainda erra.
           </p>
           <div class="flex items-center gap-3 pt-4">
-            iv class="flex items-center gap-3 pt-4">
             <BaseButton
               icon="arrow-right"
               :to="story.onboardingDone ? '/base' : '/onboarding'"
