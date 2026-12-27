@@ -6,7 +6,6 @@ import { useStoryStore } from '@/stores/story'
 // One route per screen of the Figma file (Ecrãs v2 · retro), in play order
 const router = createRouter({
   // Hash URLs, because GitHub Pages can't serve index.html for paths like /mission
-  history: createWebHashHistory(import.meta.env.BASE_URL),
   routes: [
     {
       path: '/',
