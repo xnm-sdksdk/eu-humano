@@ -74,18 +74,34 @@ const router = createRouter({
 })
 
 router.beforeEach((to) => {
+  const story = useStoryStore()
+  if (!story.onboardingDone && to.name !== 'start' && to.name !== 'onboarding') return { name: 'start' }
+  if (story.onboardingDone && to.name === 'start') return { name: 'base' }
+  return true
+})
+
+router.beforeEach((to) => {
   if (to.name !== 'dilema') return
   const story = useStoryStore()
-  if (story.canOpenDilemma(to.params.id)) return
-  const id = story.resumeDilemmaId
-  return id ? { name: 'dilema', params: { id }, replace: true } : { name: 'base' }
+  const id = to.params.id
+  if (id && story.canOpenDilemma(id)) return
+  const resume = story.resumeDilemmaId
+  if (resume && resume !== id && story.canOpenDilemma(resume)) {
+    return { name: 'dilema', params: { id: resume }, replace: true }
+  }
+  return { name: 'base' }
 })
 
 router.beforeEach((to) => {
   if (to.name !== 'quiz') return
   const mission = useMissionStore()
-  if (mission.canOpenQuiz(to.params.id)) return
-  return { name: 'quiz', params: { id: mission.currentQuizId }, replace: true }
+  const id = to.params.id
+  if (id && mission.canOpenQuiz(id)) return
+  const next = mission.currentQuizId
+  if (next && next !== id && mission.canOpenQuiz(next)) {
+    return { name: 'quiz', params: { id: next }, replace: true }
+  }
+  return { name: 'base' }
 })
 
 export default router
