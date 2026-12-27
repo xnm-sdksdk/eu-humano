@@ -58,10 +58,10 @@ const randomRow = () =>
   ).join(' ')
 
 let timer
+
 const onKeydown = (event) => {
-  // "Prime ENTER para te ligares à resistência": Enter anywhere that isn't a control
   if (event.key !== 'Enter' || event.target.closest('a, button, input, textarea, select')) return
-  router.push('/onboarding')
+  enter()
 }
 
 onMounted(() => {
@@ -91,7 +91,7 @@ onBeforeUnmount(() => {
             AVISO: O Sistema controla 100% dos cargos de decisão.
           </p>
           <p class="text-red-text mono-label text-shadow-red-glow-sm">
-            Prime ENTER para te ligares à resistência.
+            Prima ENTER para se ligar à resistência.
           </p>
         </div>
         <p class="flex items-center gap-2 text-text-muted mono-meta">

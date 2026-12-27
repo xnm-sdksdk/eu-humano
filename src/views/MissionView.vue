@@ -21,14 +21,11 @@ const router = useRouter()
 const submit = () => {
   if (Object.values(verdicts.value).some((v) => v === null)) return
 
-  const resultado = {
+  missionStore.completeMission({
     missao: 3,
-    veredicts: { ...verdicts.value },
-  }
-
-  missionStore.completeMission(resultado)
-  game.kpis.missoesConcluidas++
-
+    verdicts: { ...verdicts.value },
+  })
+  game.kpis.missoesConcluidas = (game.kpis.missoesConcluidas ?? 0) + 1
   router.push('/mission/result')
 }
 const glow = '[text-shadow:0_0_12px_rgb(255_42_31/0.6)]'

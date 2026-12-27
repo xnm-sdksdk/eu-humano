@@ -10,7 +10,11 @@ import TabList from '@/components/molecules/TabList.vue'
 import AppWindow from '@/components/organisms/AppWindow.vue'
 import GameScreen from '@/components/templates/GameScreen.vue'
 import { QUIZZES, useMissionStore } from '@/stores/mission'
+import { RANKS, useGameStateStore } from '@/stores/gameState'
+import { useStoryStore } from '@/stores/story'
 
+const game = useGameStateStore()
+const story = useStoryStore()
 const mission = useMissionStore()
 
 const quizRow = (id, number, lockedMeta = '') => {
@@ -26,21 +30,26 @@ const quizRow = (id, number, lockedMeta = '') => {
   }
 }
 
-const STATS = [
-  { label: 'Precisão', hint: 'acertos nas afirmações', value: '82%' },
-  { label: 'Taxa de verificação', hint: 'meta 70% no Ensino', value: '67%' },
-  { label: 'Decisões próprias', hint: 'meta 60%', value: '67%' },
-  { label: 'Missões concluídas', hint: '', value: '2 / 3' },
-]
+const STATS = computed(() => [
+  { label: 'Precisão', hint: 'quizzes aprovados', value: `${mission.accuracyRate ?? 0}%` },
+  {
+    label: 'Taxa de verificação',
+    hint: 'decisões com verificação',
+    value: `${game.kpis.verificacoes}/${game.kpis.decisoes || 0}`,
+  },
+  { label: 'Decisões próprias', hint: 'sem seguir a IA', value: `${story.ownDecisionRate ?? 0}%` },
+  { label: 'Missões concluídas', hint: '', value: `${game.kpis.missoesConcluidas ?? 0}` },
+])
 
 // Rank progress, one block per rank: reached, current, still to reach
-const RANK_BLOCKS = [
-  'bg-red-main',
-  'bg-red-deep',
-  'bg-line-strong',
-  'bg-line-strong',
-  'bg-line-strong',
-]
+const rankOrder = Object.keys(RANKS)
+const RANK_BLOCKS = computed(() =>
+  rankOrder.map((key, index) => {
+    if (index < game.rank.level - 1) return 'bg-red-main'
+    if (index === game.rank.level - 1) return 'bg-red-deep'
+    return 'bg-line-strong'
+  }),
+)
 
 const CHAPTERS = computed(() => [
   {
@@ -96,7 +105,7 @@ const chapter = computed(() => CHAPTERS.value.find((c) => c.id === activeId.valu
         <div class="flex flex-1 flex-col gap-7">
           <div class="flex flex-col gap-3">
             <p class="text-text-muted mono-meta">Patente</p>
-            <p class="text-red-text display-l text-shadow-red-glow">Resistente</p>
+            <p class="text-red-text display-l text-shadow-red-glow">{{ game.rankLabel }}</p>
             <span class="flex gap-1" aria-hidden="true">
               <span
                 v-for="(color, index) in RANK_BLOCKS"

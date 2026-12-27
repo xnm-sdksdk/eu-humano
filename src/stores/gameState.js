@@ -23,12 +23,19 @@ export const useGameStateStore = defineStore('gameState', {
         userBadges: [],
         currentRank: INIT_RANK,
         unlockedSkills: [],
-        hallucinationRate: 0.7,
+        hallucinationRate: 0.6,
         capituloAtual: 'ensino',
         currentNodeId: 'ENS_00',
         nodes: {},
         variaveis: { sinalHumanidade: 100, bateriaMissao: 100 },
-        kpis: { decisoes: 0, verificacoes: 0, verificacoesParciais: 0, quizesCertos: 0, quizesTotais: 0 }
+        kpis: {
+            decisoes: 0,
+            verificacoes: 0,
+            verificacoesParciais: 0,
+            missoesConcluidas: 0,
+            quizesCertos: 0,
+            quizesTotais: 0
+        }
     }),
     getters: {
         rank: (state) => RANKS[state.currentRank] ?? RANKS[INIT_RANK],
@@ -39,9 +46,15 @@ export const useGameStateStore = defineStore('gameState', {
     actions: {
         async loadChapter(chapter) {
             const data = capitulos[chapter]
+            if (!data) return
             this.capituloAtual = chapter
-            this.nodes = Object.fromEntries(data.nos.map(n => [n.nodeId, n]))
-            this.currentNodeId = data.noInicial
+            if (Array.isArray(data.nos)) {
+                this.nodes = Object.fromEntries(data.nos.map((n) => [n.nodeId, n]))
+                this.currentNodeId = data.noInicial
+            } else {
+                this.nodes = {}
+                this.currentNodeId = null
+            }
         },
         applyChoice(choice) {
             for (const [variavel, delta] of Object.entries(choice.effects ?? {})) {
@@ -61,9 +74,13 @@ export const useGameStateStore = defineStore('gameState', {
             this.playerScore += points
         },
         addBadges() { },
-        updateHallucinationRate() { },
+        updateHallucinationRate(delta = 0) {
+            this.hallucinationRate = Math.min(1, Math.max(0, this.hallucinationRate + delta))
+        },
         promoteRank() { },
-        unlockAbility() { }
+        unlockAbility(ability) {
+            if (ability && !this.unlockedSkills.includes(ability)) this.unlockedSkills.push(ability)
+        }
     },
 
     persist: true

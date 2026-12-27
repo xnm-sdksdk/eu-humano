@@ -98,7 +98,13 @@ const titleGlow = 'text-shadow-red-glow'
                   : 'border-line-strong hover:bg-bg-raised/50'
               "
             >
-              <input v-model="choice" type="radio" name="dilema" :value="item.id" class="sr-only" />
+              <input
+                v-model="choice"
+                type="radio"
+                name="dilema"
+                :value="item.key"
+                class="sr-only"
+              />
               <span class="flex items-center justify-between gap-2">
                 <KeyCap>{{ item.key }}</KeyCap>
                 <span class="text-text-muted mono-meta">{{

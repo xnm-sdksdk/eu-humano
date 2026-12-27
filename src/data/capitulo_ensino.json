@@ -153,7 +153,7 @@
           "id": "choice_C",
           "label": "Testar só o layout final sem rever as regras",
           "nextNode": "ENS_03",
-          "effects": { "sinalHumanidade": 0 },
+          "effects": { "sinalHumanidade": 0, "bateriaMissao": 0 },
           "eventoKPI": "verificacao_parcial"
         }
       ],
@@ -345,14 +345,14 @@
         {
           "id": "choice_A",
           "label": "Implementar a diretiva sem questionar",
-          "nextNode": "ENS_06",
+          "nextNode": "FIM_ENSINO",
           "effects": { "sinalHumanidade": -10, "bateriaMissao": 10 },
           "eventoKPI": "decisao_sem_verificacao"
         },
         {
           "id": "choice_B",
           "label": "Verificar na documentação do Vue cada diretiva",
-          "nextNode": "ENS_06",
+          "nextNode": "FIM_ENSINO",
           "effects": { "sinalHumanidade": 10, "bateriaMissao": -5 },
           "eventoKPI": "verificacao",
           "badge": "badge_protocolo_transparencia"
@@ -360,21 +360,21 @@
         {
           "id": "choice_C",
           "label": "Corrigir só os erros que aparecem no ecrã",
-          "nextNode": "ENS_06",
-          "effects": { "sinalHumanidade": 0 },
+          "nextNode": "FIM_ENSINO",
+          "effects": { "sinalHumanidade": 0, "bateriaMissao": 0 },
           "eventoKPI": "verificacao_parcial"
         }
       ],
       "quiz": [
         {
-          "id": "ENS_06_Q1",
+          "id": "ENS_05_Q1",
           "pergunta": "Qual é a tag correta para criar o título principal visível de uma página?",
           "opcoes": ["Usar <head1>.", "Usar <h1>.", "Usar <head>.", "Usar <div> com atributo src."],
           "respostaCorreta": "B",
           "explicacao": "O título principal visível é criado com <h1>. <head> contém metadados do documento."
         },
         {
-          "id": "ENS_06_Q2",
+          "id": "ENS_05_Q2",
           "pergunta": "Quando é que margin: auto centra horizontalmente um bloco?",
           "opcoes": [
             "Sempre, mesmo sem largura definida.",
@@ -386,7 +386,7 @@
           "explicacao": "margin: auto precisa de uma largura definida para centrar o bloco horizontalmente."
         },
         {
-          "id": "ENS_06_Q3",
+          "id": "ENS_05_Q3",
           "pergunta": "Qual é a forma correta de guardar o objeto estado no localStorage?",
           "opcoes": [
             "JSON.parse(estado).",
@@ -398,14 +398,14 @@
           "explicacao": "JSON.stringify converte o objeto em string, que é o formato guardado no localStorage."
         },
         {
-          "id": "ENS_06_Q4",
+          "id": "ENS_05_Q4",
           "pergunta": "Qual atributo carrega um script externo depois de o HTML ser lido, mantendo a ordem?",
           "opcoes": ["async.", "href.", "defer.", "onclick."],
           "respostaCorreta": "C",
           "explicacao": "defer é executado depois de o HTML ser lido e mantém a ordem dos scripts."
         },
         {
-          "id": "ENS_06_Q5",
+          "id": "ENS_05_Q5",
           "pergunta": "Qual é a abordagem correta num componente Vue.js?",
           "opcoes": [
             "Usar v-text:href e mutar props no filho.",
