@@ -26,7 +26,7 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
+      - run: npm ci --include=optional
       - run: npm run build
       # Project page at the root, game in /jogo/
       - run: mkdir _site && cp -r site/. _site/ && cp -r dist _site/jogo
