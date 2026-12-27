@@ -76,6 +76,6 @@ const SHORTCUTS = [
       status="Célula 07 · Ligação segura · 9600 baud"
     />
 
-    <CrtGlass class="z-40" />
+    <CrtGlass class="z-40 opacity-20" />
   </div>
 </template>
