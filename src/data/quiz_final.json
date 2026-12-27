@@ -1,0 +1,247 @@
+{
+  "title": "Quiz final",
+  "heading": "Todos os capítulos",
+  "requires": "trabalho",
+  "questions": [
+    {
+      "placeholder": true,
+      "text": "Duas IA diferentes dão a mesma resposta. O que podes concluir?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A resposta está certa"
+        },
+        {
+          "key": "B",
+          "text": "Uma copiou a outra"
+        },
+        {
+          "key": "C",
+          "text": "Ainda precisas de uma fonte independente"
+        },
+        {
+          "key": "D",
+          "text": "As duas estão erradas"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Modelos diferentes podem ter aprendido o mesmo erro. Concordarem não é prova."
+    },
+    {
+      "placeholder": true,
+      "text": "Qual destas afirmações é mais fácil de verificar?",
+      "options": [
+        {
+          "key": "A",
+          "text": "“O programa foi um sucesso.”"
+        },
+        {
+          "key": "B",
+          "text": "“O distrito tinha 41 escolas em 2070.”"
+        },
+        {
+          "key": "C",
+          "text": "“A solução é robusta e inovadora.”"
+        },
+        {
+          "key": "D",
+          "text": "“Muitos especialistas concordam.”"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Um facto com lugar, data e número pode ser confrontado com um registo. Os elogios vagos não."
+    },
+    {
+      "placeholder": true,
+      "text": "A tua IA aliada passou a errar menos. Como muda o teu trabalho?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Continuas a verificar, sobretudo o que tem impacto"
+        },
+        {
+          "key": "B",
+          "text": "Deixas de verificar"
+        },
+        {
+          "key": "C",
+          "text": "Verificas só a ortografia"
+        },
+        {
+          "key": "D",
+          "text": "Passas a decidir o que ela decidir"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Errar menos não é nunca errar. E os erros raros são os que passam mais facilmente."
+    },
+    {
+      "placeholder": true,
+      "text": "Um texto não tem nenhuma expressão típica de IA. O que sabes?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Foi escrito por uma pessoa"
+        },
+        {
+          "key": "B",
+          "text": "Está correto"
+        },
+        {
+          "key": "C",
+          "text": "Foi escrito por uma IA mais recente"
+        },
+        {
+          "key": "D",
+          "text": "Nada de certo sobre quem o escreveu"
+        }
+      ],
+      "answer": "D",
+      "explanation": "As expressões são pistas. A falta delas não prova autoria nem verdade."
+    },
+    {
+      "placeholder": true,
+      "text": "Em que situação é mais arriscado seguir a IA sem verificar?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Escolher um título para um texto teu"
+        },
+        {
+          "key": "B",
+          "text": "Ter ideias para uma festa"
+        },
+        {
+          "key": "C",
+          "text": "Decidir a dose de um medicamento"
+        },
+        {
+          "key": "D",
+          "text": "Reescrever uma mensagem informal"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Quanto maior o dano possível, maior a verificação necessária."
+    },
+    {
+      "placeholder": true,
+      "text": "Uma IA recusa um pedido de apoio social e não explica porquê. O que deve ser exigido?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Uma resposta mais rápida"
+        },
+        {
+          "key": "B",
+          "text": "Uma explicação e revisão por uma pessoa"
+        },
+        {
+          "key": "C",
+          "text": "Um novo pedido com outro nome"
+        },
+        {
+          "key": "D",
+          "text": "Uma mensagem mais simpática"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Quem é afetado por uma decisão deve poder percebê-la e contestá-la."
+    },
+    {
+      "placeholder": true,
+      "text": "Qual é a melhor razão para dizeres que usaste IA num trabalho?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Quem lê sabe o que deve avaliar"
+        },
+        {
+          "key": "B",
+          "text": "Deixas de ser responsável pelos erros"
+        },
+        {
+          "key": "C",
+          "text": "O trabalho vale mais"
+        },
+        {
+          "key": "D",
+          "text": "A IA fica com a autoria"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Dizer como o trabalho foi feito permite avaliá-lo. A responsabilidade continua a ser tua."
+    },
+    {
+      "placeholder": true,
+      "text": "Um relatório tem uma fonte falsa e uma conclusão que te agrada. O que fazes?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Manténs a conclusão e apagas a fonte"
+        },
+        {
+          "key": "B",
+          "text": "Aceitas, porque a conclusão faz sentido"
+        },
+        {
+          "key": "C",
+          "text": "Procuras outra fonte que diga o mesmo e paras aí"
+        },
+        {
+          "key": "D",
+          "text": "Suspendes a conclusão até a confirmares"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Tendemos a verificar menos o que nos agrada. Sem fonte, a conclusão fica por provar."
+    },
+    {
+      "placeholder": true,
+      "text": "Pedes à IA que confirme o que ela própria escreveu. O que vale essa confirmação?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Vale como segunda fonte"
+        },
+        {
+          "key": "B",
+          "text": "Vale se ela responder com certeza"
+        },
+        {
+          "key": "C",
+          "text": "Pouco, porque pode repetir o mesmo erro"
+        },
+        {
+          "key": "D",
+          "text": "Vale se perguntares duas vezes"
+        }
+      ],
+      "answer": "C",
+      "explanation": "A verificação tem de vir de fora. Uma IA pode confirmar o que inventou."
+    },
+    {
+      "placeholder": true,
+      "text": "O que distingue quem usa bem a IA?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nunca a usar"
+        },
+        {
+          "key": "B",
+          "text": "Verificar, decidir e responder pelo resultado"
+        },
+        {
+          "key": "C",
+          "text": "Escrever pedidos muito longos"
+        },
+        {
+          "key": "D",
+          "text": "Usar sempre a versão mais recente"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A ferramenta ajuda. O juízo e a responsabilidade continuam a ser humanos."
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, useTemplateRef } from 'vue'
 import CrtGlass from '@/components/organisms/CrtGlass.vue'
 import HudBackground from '@/components/organisms/HudBackground.vue'
 import MenuBar from '@/components/organisms/MenuBar.vue'
@@ -16,6 +16,8 @@ const props = defineProps({
   activeScreen: { type: String, default: '' },
   modal: { type: Boolean, default: false },
 })
+
+const content = useTemplateRef('content')
 
 const SCREENS = [
   { id: 'base', label: 'Base', to: '/base', shortcut: 'F2' },
@@ -40,6 +42,7 @@ const SHORTCUTS = [
     <a
       href="#conteudo"
       :inert="modal"
+      @click.prevent="content.focus()"
       class="sr-only z-50 bg-red-main px-3 py-2 text-red-on pixel-label focus:not-sr-only focus:absolute focus:top-2 focus:left-2"
     >
       Saltar para o conteúdo
@@ -58,7 +61,12 @@ const SHORTCUTS = [
       :rank="rank"
     />
 
-    <main id="conteudo" tabindex="-1" class="relative flex min-h-0 flex-1 flex-col outline-none">
+    <main
+      id="conteudo"
+      ref="content"
+      tabindex="-1"
+      class="relative flex min-h-0 flex-1 flex-col outline-none"
+    >
       <slot />
     </main>
 

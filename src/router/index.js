@@ -1,9 +1,12 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHashHistory } from 'vue-router'
 import StartView from '@/views/StartView.vue'
+import { useMissionStore } from '@/stores/mission'
+import { useStoryStore } from '@/stores/story'
 
 // One route per screen of the Figma file (Ecrãs v2 · retro), in play order
 const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
+  // Hash URLs, because GitHub Pages can't serve index.html for paths like /mission
+  history: createWebHashHistory(import.meta.env.BASE_URL),
   routes: [
     {
       path: '/',
@@ -36,9 +39,10 @@ const router = createRouter({
       component: () => import('@/views/MissionResultView.vue'),
     },
     {
-      path: '/dilema',
+      path: '/dilema/:id?',
       name: 'dilema', // 07 Dilema
       component: () => import('@/views/DilemaView.vue'),
+      props: true,
     },
     {
       path: '/archive',
@@ -46,9 +50,10 @@ const router = createRouter({
       component: () => import('@/views/ArchiveView.vue'),
     },
     {
-      path: '/quiz',
+      path: '/quiz/:id?',
       name: 'quiz', // 09 Quiz do capítulo
       component: () => import('@/views/QuizView.vue'),
+      props: true,
     },
     {
       path: '/rank',
@@ -66,6 +71,21 @@ const router = createRouter({
       component: () => import('@/views/DesignSystemView.vue'),
     },
   ],
+})
+
+router.beforeEach((to) => {
+  if (to.name !== 'dilema') return
+  const story = useStoryStore()
+  if (story.canOpenDilemma(to.params.id)) return
+  const id = story.resumeDilemmaId
+  return id ? { name: 'dilema', params: { id }, replace: true } : { name: 'base' }
+})
+
+router.beforeEach((to) => {
+  if (to.name !== 'quiz') return
+  const mission = useMissionStore()
+  if (mission.canOpenQuiz(to.params.id)) return
+  return { name: 'quiz', params: { id: mission.currentQuizId }, replace: true }
 })
 
 export default router

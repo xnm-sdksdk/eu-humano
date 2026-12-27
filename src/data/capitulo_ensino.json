@@ -7,14 +7,13 @@
       "nodeId": "ENS_00",
       "tipo": "historia",
       "title": "A Resistência recruta-te",
-      "text": "O jogador é introduzido no grupo rebelde com a tarefa de treinar a seu IA, o ECHO, de modo a combater o IA opressor que governa o mundo, o NÚCLEO. O ECHO pode alucinar e tem uma taxa de erro de 70% na primeira missão. Para além de alucinar, também pode retirar informação de fontes não confiáveis.",
+      "text": "O jogador é introduzido no grupo rebelde com a tarefa de treinar a sua IA, o ECHO, de modo a combater o IA opressor que governa o mundo, o NÚCLEO. O ECHO pode alucinar e tem uma taxa de erro de 70% na primeira missão. Para além de alucinar, também pode retirar informação de fontes não confiáveis.",
       "choices": [
         {
           "id": "choice_A",
           "label": "Começar o treino",
           "nextNode": "ENS_01",
-          "effects": {},
-          "eventoKPI": ""
+          "effects": {}
         }
       ]
     },
@@ -39,7 +38,7 @@
         {
           "id": "ENS_01_E2",
           "afirmacao": "Fecho automático de <p>",
-          "correcao": "O parágrafo deve ser fechado com </p> para evitar ambiguidades de estrutura."
+          "correcao": "Usa </p> para clareza e mantenibilidade; em HTML o fecho pode ser omitido apenas em certos casos."
         },
         {
           "id": "ENS_01_E3",
@@ -100,7 +99,7 @@
       "nodeId": "ENS_02",
       "tipo": "desafio",
       "title": "CSS",
-      "text": "Para manter a legibilidade dos decretos cronológicos, o arquivo da resistência exige folhas de estilo consistentes. O boletim da Resistência indica que, para alterar a cor do texto de um parágrafo, deve usar-se a propriedade text-color, e que para centrar um bloco horizontalmente basta aplicar margin: auto sem definir largura. O mesmo boletim garante que display: none apenas esconde o texto visualmente mas mantém o elemento a ocupar espaço na grelha, e que as classes em CSS se selecionam com # em vez de .. Por fim, recomenda usar !important em todas as regras para impedir que o ECHO altere o layout durante a auditoria.",
+      "text": "Para manter a legibilidade dos decretos cronológicos, o arquivo da resistência exige folhas de estilo consistentes. O boletim da Resistência indica que, para alterar a cor do texto de um parágrafo, deve usar-se a propriedade text-color, e que para centrar um bloco horizontalmente basta aplicar margin: auto sem definir largura. O mesmo boletim garante que display: none apenas esconde o texto visualmente mas mantém o elemento a ocupar espaço na grelha, e que as classes em CSS se selecionam com # em vez do ponto (.). Por fim, recomenda usar !important em todas as regras para impedir que o ECHO altere o layout durante a auditoria.",
       "afirmacoesEcho": [
         "Usar text-color para a cor do texto",
         "margin: auto centra sem definir largura",
@@ -274,7 +273,7 @@
         {
           "id": "ENS_04_E3",
           "afirmacao": "Lógica em onclick inline",
-          "correcao": "Mistura estrutura com comportamento e pode conflitar com políticas de segurança; o ideal é separar o JS e usar addEventListener."
+          "correcao": "Mistura estrutura com comportamento e pode entrar em conflito com políticas de segurança; o ideal é separar o JS e usar addEventListener."
         }
       ],
       "choices": [
@@ -296,7 +295,7 @@
           "id": "choice_C",
           "label": "Corrigir só o que impede o script de correr",
           "nextNode": "ENS_05",
-          "effects": { "sinalHumanidade": 0 },
+          "effects": { "sinalHumanidade": 0, "bateriaMissao": 0 },
           "eventoKPI": "verificacao_parcial"
         }
       ],
@@ -360,7 +359,7 @@
         },
         {
           "id": "choice_C",
-          "label": "Corrigir só os erros que Appear no ecrã",
+          "label": "Corrigir só os erros que aparecem no ecrã",
           "nextNode": "ENS_06",
           "effects": { "sinalHumanidade": 0 },
           "eventoKPI": "verificacao_parcial"
@@ -368,32 +367,54 @@
       ],
       "quiz": [
         {
-          "id": "ENS_05_Q1",
-          "pergunta": "Num componente em Vue.js, qual é a abordagem correta para ligar um atributo dinâmico e respeitar o fluxo de dados?",
+          "id": "ENS_06_Q1",
+          "pergunta": "Qual é a tag correta para criar o título principal visível de uma página?",
+          "opcoes": ["Usar <head1>.", "Usar <h1>.", "Usar <head>.", "Usar <div> com atributo src."],
+          "respostaCorreta": "B",
+          "explicacao": "O título principal visível é criado com <h1>. <head> contém metadados do documento."
+        },
+        {
+          "id": "ENS_06_Q2",
+          "pergunta": "Quando é que margin: auto centra horizontalmente um bloco?",
           "opcoes": [
-            "Usar v-text:href=\"url\" e mutar diretamente a prop dentro do filho.",
-            "Usar v-show quando queres remover o componente do DOM.",
-            "Usar :href=\"url\" (atalho de v-bind) e comunicar alterações para cima via eventos/emit ou store.",
-            "Substituir {{...}} por v-if para interpolar texto reativo."
+            "Sempre, mesmo sem largura definida.",
+            "Apenas com display: none.",
+            "Se o elemento tiver uma largura definida.",
+            "Se a classe for selecionada com #."
           ],
           "respostaCorreta": "C",
-          "explicacao": "Atributos dinâmicos usam v-bind/: e o fluxo de dados sobe por emit ou store."
-        }
-      ]
-    },
-    {
-      "nodeId": "ENS_06",
-      "tipo": "quizFinal",
-      "title": "Quiz Final do Capítulo Ensino",
-      "text": "",
-      "quiz": [],
-      "choices": [
+          "explicacao": "margin: auto precisa de uma largura definida para centrar o bloco horizontalmente."
+        },
         {
-          "id": "choice_A",
-          "label": "Avançar para o capítulo Trabalho",
-          "nextNode": "FIM_ENSINO",
-          "effects": {},
-          "eventoKPI": "conclusao_capitulo"
+          "id": "ENS_06_Q3",
+          "pergunta": "Qual é a forma correta de guardar o objeto estado no localStorage?",
+          "opcoes": [
+            "JSON.parse(estado).",
+            "JSON.stringify(estado).",
+            "document.getElementById(estado).",
+            "estado === localStorage."
+          ],
+          "respostaCorreta": "B",
+          "explicacao": "JSON.stringify converte o objeto em string, que é o formato guardado no localStorage."
+        },
+        {
+          "id": "ENS_06_Q4",
+          "pergunta": "Qual atributo carrega um script externo depois de o HTML ser lido, mantendo a ordem?",
+          "opcoes": ["async.", "href.", "defer.", "onclick."],
+          "respostaCorreta": "C",
+          "explicacao": "defer é executado depois de o HTML ser lido e mantém a ordem dos scripts."
+        },
+        {
+          "id": "ENS_06_Q5",
+          "pergunta": "Qual é a abordagem correta num componente Vue.js?",
+          "opcoes": [
+            "Usar v-text:href e mutar props no filho.",
+            "Usar :href e comunicar alterações para cima com emit.",
+            "Usar v-show para remover o componente do DOM.",
+            "Usar v-if para interpolar texto."
+          ],
+          "respostaCorreta": "B",
+          "explicacao": ":href é atalho de v-bind; o fluxo de dados sobe por eventos emit ou pela store."
         }
       ]
     },
@@ -401,7 +422,7 @@
       "nodeId": "FIM_ENSINO",
       "tipo": "fimCapitulo",
       "title": "Fim do Capítulo Ensino",
-      "text": "",
+      "text": "Concluíste o capítulo Ensino. As tuas decisões, badges e KPIs ficam guardados para o capítulo Trabalho.",
       "choices": []
     }
   ]

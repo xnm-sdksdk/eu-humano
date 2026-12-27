@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eu, Humano · Página do projeto</title>
+    <meta
+      name="description"
+      content="Um jogo narrativo sobre confirmar o que a inteligência artificial escreve."
+    />
+    <link rel="icon" href="favicon.ico" sizes="32x32" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <span class="name">Eu, Humano</span>
+      <nav aria-label="Secções">
+        <a href="#ligacoes">Ligações</a>
+        <a href="#projeto">O projeto</a>
+        <a href="#imagens">Imagens</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div>
+          <h1>Eu,<br />Humano</h1>
+          <p class="lead">
+            Um jogo narrativo sobre confirmar o que a inteligência artificial escreve.
+          </p>
+          <a class="button" href="jogo/" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 4h16v2H4zm0 14h16v2H4zM2 6h2v12H2zm18 0h2v12h-2zM8 9h2v6H8z" />
+              <path d="M6 11h6v2H6zm8-2h2v2h-2zm2 4h2v2h-2z" />
+            </svg>
+            Jogar o protótipo
+          </a>
+        </div>
+
+        <section class="window" id="ligacoes" aria-labelledby="ligacoes-titulo">
+          <div class="frame">
+            <div class="titlebar"><span id="ligacoes-titulo">Ligações do projeto</span></div>
+            <ul class="links">
+              <li>
+                <a class="link main" href="jogo/" target="_blank" rel="noopener">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 4h16v2H4zm0 14h16v2H4zM2 6h2v12H2zm18 0h2v12h-2zM8 9h2v6H8z" />
+                    <path d="M6 11h6v2H6zm8-2h2v2h-2zm2 4h2v2h-2z" />
+                  </svg>
+                  <span>
+                    <strong>Protótipo funcional</strong>
+                    <span>Joga no browser, sem instalar nada.</span>
+                    <small>Abre num novo separador</small>
+                  </span>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M11 5H5v2h6V5ZM5 7H3v12h2V7Zm12 12H5v2h12v-2Zm2-6h-2v6h2v-6Zm-8 0H9v2h2v-2Zm2-2h-2v2h2v-2Zm2-2h-2v2h2V9Zm2-2h-2v2h2V7Zm2-2h-2v2h2V5Zm2-2h-2v8h2V3Z"
+                    />
+                    <path d="M21 3h-8v2h8V3Z" />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="link"
+                  href="https://github.com/xnm-sdksdk/eu-humano"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M5 2h4v2H7v2H5V2Zm0 10H3V6h2v6Zm2 2H5v-2h2v2Zm2 2v-2H7v2H3v-2H1v2h2v2h4v4h2v-4h2v-2H9Zm0 0v2H7v-2h2Zm6-12v2H9V4h6Zm4 2h-2V4h-2V2h4v4Zm0 6V6h2v6h-2Zm-2 2v-2h2v2h-2Zm-2 2v-2h2v2h-2Zm0 2h-2v-2h2v2Zm0 0h2v4h-2v-4Z"
+                    />
+                  </svg>
+                  <span>
+                    <strong>Repositório GitHub</strong>
+                    <span>Código e README com instalação, configuração e execução.</span>
+                    <small>github.com/xnm-sdksdk/eu-humano</small>
+                  </span>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M11 5H5v2h6V5ZM5 7H3v12h2V7Zm12 12H5v2h12v-2Zm2-6h-2v6h2v-6Zm-8 0H9v2h2v-2Zm2-2h-2v2h2v-2Zm2-2h-2v2h2V9Zm2-2h-2v2h2V7Zm2-2h-2v2h2V5Zm2-2h-2v8h2V3Z"
+                    />
+                    <path d="M21 3h-8v2h8V3Z" />
+                  </svg>
+                </a>
+              </li>
+              <!-- TODO: trocar por <a class="link" href="…" target="_blank" rel="noopener"> quando o vídeo existir -->
+              <li>
+                <div class="link">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M15 11h-2V9h2zm0 4h-2v-2h2zm-2 2h-2v-2h2zm0-8h-2V7h2zm-2-2H9V5h2zM9 21H7V3h2zm6-8h2v-2h-2zm-6 4h2v2H9z"
+                    />
+                  </svg>
+                  <span>
+                    <strong>Vídeo-documentação</strong>
+                    <span>Playthroughs com as funcionalidades e os principais percursos.</span>
+                    <small>Disponível em breve</small>
+                  </span>
+                </div>
+              </li>
+              <!-- TODO: guardar o PDF em site/gdd.pdf e trocar por <a class="link" href="gdd.pdf" target="_blank" rel="noopener"> -->
+              <li>
+                <div class="link">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M6 4H4v16h2zm10-2H6v2h10zm4 4h-2v14h2zm-2 14H6v2h12zM16 4h2v2h-2zm-4 0h2v6h-2z"
+                    />
+                    <path d="M12 8h6v2h-6zm-4 8h8v2H8zm0-4h8v2H8zm0-4h2v2H8z" />
+                  </svg>
+                  <span>
+                    <strong>Game Design Document</strong>
+                    <span>O documento de design completo do jogo.</span>
+                    <small>PDF · disponível em breve</small>
+                  </span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <section class="project" id="projeto" aria-labelledby="projeto-titulo">
+        <h2 id="projeto-titulo">O projeto</h2>
+        <dl class="facts">
+          <div>
+            <dt>Género</dt>
+            <dd>Narrativa interativa</dd>
+          </div>
+          <div>
+            <dt>Capítulos</dt>
+            <dd>Ensino e Trabalho</dd>
+          </div>
+          <div>
+            <dt>Plataforma</dt>
+            <dd>Browser</dd>
+          </div>
+          <div>
+            <dt>Tecnologia</dt>
+            <dd>Vue 3</dd>
+          </div>
+          <div>
+            <dt>Autoria</dt>
+            <dd>Grupo 01</dd>
+          </div>
+        </dl>
+        <!-- Máximo de 300 palavras -->
+        <div class="description">
+          <p class="lead">
+            Eu, Humano é um jogo narrativo para o browser sobre verificar o que a inteligência
+            artificial escreve.
+          </p>
+          <p>
+            Em 2071, o Sistema redige as leis, as notícias e os manuais escolares, e já ninguém
+            confirma nada. Quem joga entra na célula 07, um grupo da resistência que trabalha com
+            uma IA aliada. Essa IA é útil, mas inventa coisas: começa com uma taxa de alucinação de
+            60%.
+          </p>
+          <p>
+            Em cada missão chega um relatório intercetado. É preciso classificar cada afirmação como
+            válida ou alucinação, marcar as expressões típicas de IA e confirmar as fontes no
+            arquivo. Quando a análise está certa, a IA aliada passa a errar menos. Quando um erro
+            escapa, ela aprende-o também.
+          </p>
+          <p>
+            Entre missões surgem dilemas do dia a dia, no ensino e no trabalho, como entregar um
+            texto que ninguém verificou. Não há um caminho certo, e cada escolha muda o que vem a
+            seguir. Um quiz fecha cada capítulo, e as patentes, de Resistente a Líder de Célula,
+            acompanham o progresso.
+          </p>
+        </div>
+      </section>
+
+      <section class="images" id="imagens" aria-labelledby="imagens-titulo">
+        <h2 class="sr-only" id="imagens-titulo">Imagens</h2>
+        <figure class="shot">
+          <div class="window">
+            <div class="frame">
+              <div class="titlebar" aria-hidden="true">
+                <span>Missão 03 // Análise de relatório</span>
+              </div>
+              <img
+                src="images/analise-de-relatorio.webp"
+                width="1440"
+                height="900"
+                loading="lazy"
+                alt="Ecrã de análise: um relatório do Sistema com quatro afirmações por classificar, entre as tarefas da missão e o diagnóstico da IA aliada."
+              />
+            </div>
+          </div>
+          <figcaption>
+            <h3>Analisar um relatório</h3>
+            <p>
+              Cada afirmação do Sistema é válida ou é uma alucinação. Quem joga decide, com o
+              arquivo aberto ao lado e a IA aliada a dar sugestões que também podem estar erradas.
+            </p>
+          </figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="window">
+            <div class="frame">
+              <div class="titlebar" aria-hidden="true"><span>Nó 01 // Dilema</span></div>
+              <img
+                src="images/dilema.webp"
+                width="1440"
+                height="900"
+                loading="lazy"
+                alt="Ecrã de dilema: um colega envia uma resposta gerada por IA e há três opções, copiar, validar as fontes ou fazer do zero."
+              />
+            </div>
+          </div>
+          <figcaption>
+            <h3>Decidir num dilema</h3>
+            <p>
+              A IA aliada sugere o caminho mais fácil. Aceitar, validar ou fazer à mão leva a
+              história por percursos diferentes.
+            </p>
+          </figcaption>
+        </figure>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Gamificação e Narrativas Interativas · Tecnologias e Desenvolvimento Web</span>
+      <span>Universidade Técnica do Porto · Grupo 01</span>
+    </footer>
+  </body>
+</html>
