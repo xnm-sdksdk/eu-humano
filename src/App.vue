@@ -10,3 +10,7 @@ onMounted(() => {
   void game.loadChapter(story.onboardingDone ? story.currentChapter : 'ensino')
 })
 </script>
+
+<template>
+  <RouterView />
+</template>
