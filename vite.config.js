@@ -13,7 +13,7 @@ const host = npmHost === 'true' ? true : npmHost || undefined
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: process.env.GITHUB_ACTIONS ? '/jogo/' : '/',
+  base: process.env.GITHUB_ACTIONS ? '/eu-humano/jogo/' : '/',
   server: { host },
   plugins: [vue(), vueDevTools(), tailwindcss()],
   resolve: {
