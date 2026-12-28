@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import BaseButton from '@/components/atoms/BaseButton.vue'
 import BaseIcon from '@/components/atoms/BaseIcon.vue'
 import BaseTab from '@/components/atoms/BaseTab.vue'
@@ -23,6 +23,11 @@ import MenuBar from '@/components/organisms/MenuBar.vue'
 import StatusBar from '@/components/organisms/StatusBar.vue'
 
 const icons = ['lock', 'circle-check', 'circle', 'file-text', 'check', 'x', 'arrow-right', 'cpu']
+
+const now = ref(new Date())
+const hours = computed(() => String(now.value.getHours()).padStart(2, '0'))
+const minutes = computed(() => String(now.value.getMinutes()).padStart(2, '0'))
+const seconds = computed(() => String(now.value.getSeconds()).padStart(2, '0'))
 
 const chapters = [
   { id: 'ensino', label: 'Capítulo 1 · Ensino', locked: false },
@@ -184,7 +189,7 @@ const windowOpen = ref(true)
         <MenuBar
           chapter="Capítulo 1 · Ensino"
           :items="screens"
-          time="02:14:07"
+          :time="`${hours}:${minutes}:${seconds}`"
           points="1 240"
           rank="Resistente"
         />
