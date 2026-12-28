@@ -1,5 +1,5 @@
 <script setup>
-import { computed, useTemplateRef } from 'vue'
+import { computed, ref, onMounted, onUnmounted, useTemplateRef } from 'vue'
 import CrtGlass from '@/components/organisms/CrtGlass.vue'
 import HudBackground from '@/components/organisms/HudBackground.vue'
 import MenuBar from '@/components/organisms/MenuBar.vue'
@@ -10,7 +10,7 @@ const props = defineProps({
   chapter: { type: String, default: 'Capítulo 1 · Ensino' },
   nav: { type: Boolean, default: false },
   context: { type: String, default: '' },
-  time: { type: String, default: '02:14:07' },
+  time: { type: String, default: '' },
   points: { type: String, default: '1 240' },
   rank: { type: String, default: 'Resistente' },
   activeScreen: { type: String, default: '' },
@@ -18,12 +18,31 @@ const props = defineProps({
 })
 
 const content = useTemplateRef('content')
+const now = ref(new Date())
+let timer
+
+const hours = computed(() => String(now.value.getHours()).padStart(2, '0'))
+const minutes = computed(() => String(now.value.getMinutes()).padStart(2, '0'))
+const seconds = computed(() => String(now.value.getSeconds()).padStart(2, '0'))
+
+const currentTime = computed(() => props.time || `${hours.value}:${minutes.value}:${seconds.value}`)
+
+onMounted(() => {
+  timer = setInterval(() => {
+    now.value = new Date()
+  }, 1000)
+})
+
+onUnmounted(() => {
+  clearInterval(timer)
+})
 
 const SCREENS = [
   { id: 'base', label: 'Base', to: '/base', shortcut: 'F2' },
   { id: 'archive', label: 'Arquivo', to: '/archive', shortcut: 'F3' },
   { id: 'profile', label: 'Perfil', to: '/profile', shortcut: 'F4' },
 ]
+
 const screens = computed(() =>
   SCREENS.map((screen) => ({ ...screen, active: screen.id === props.activeScreen })),
 )
@@ -56,7 +75,7 @@ const SHORTCUTS = [
       :chapter="chapter"
       :items="nav ? screens : []"
       :context="context"
-      :time="time"
+      :time="currentTime"
       :points="points"
       :rank="rank"
     />
