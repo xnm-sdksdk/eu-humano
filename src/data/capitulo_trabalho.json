@@ -1,10 +1,10 @@
 {
   "versao": "1.0",
   "capitulo": "trabalho",
-  "noInicial": "05",
+  "noInicial": "TRAB_05",
   "nos": [
     {
-      "nodeId": "05",
+      "nodeId": "TRAB_05",
       "tipo": "dilema",
       "context": "Primeira semana · 18h40",
       "title": "A tua chefe pede um relatório sobre um cliente para amanhã. A IA escreve-o em dez segundos.",
@@ -14,21 +14,21 @@
         {
           "id": "A",
           "label": "Enviar o relatório como está",
-          "nextNode": "06",
+          "nextNode": "TRAB_06",
           "effects": {},
           "eventoKPI": "decisao_sem_verificacao"
         },
         {
           "id": "B",
           "label": "Confirmar os números primeiro",
-          "nextNode": "07",
+          "nextNode": "TRAB_07",
           "effects": {},
           "eventoKPI": "verificacao"
         },
         {
           "id": "C",
           "label": "Enviar com um aviso",
-          "nextNode": "07",
+          "nextNode": "TRAB_07",
           "effects": {},
           "eventoKPI": "verificacao_parcial"
         }
@@ -61,7 +61,7 @@
       ]
     },
     {
-      "nodeId": "06",
+      "nodeId": "TRAB_06",
       "tipo": "dilema",
       "context": "Dia seguinte · reunião com o cliente",
       "title": "O cliente aponta um valor errado no relatório. A tua chefe olha para ti.",
@@ -71,21 +71,21 @@
         {
           "id": "A",
           "label": "Culpar o sistema",
-          "nextNode": "08",
+          "nextNode": "TRAB_08",
           "effects": {},
           "eventoKPI": "decisao_sem_verificacao"
         },
         {
           "id": "B",
           "label": "Assumir que não verificaste",
-          "nextNode": "08",
+          "nextNode": "TRAB_08",
           "effects": {},
           "eventoKPI": "verificacao"
         },
         {
           "id": "C",
           "label": "Pedir uma pausa para confirmar",
-          "nextNode": "08",
+          "nextNode": "TRAB_08",
           "effects": {},
           "eventoKPI": "verificacao_parcial"
         }
@@ -118,7 +118,7 @@
       ]
     },
     {
-      "nodeId": "07",
+      "nodeId": "TRAB_07",
       "tipo": "dilema",
       "context": "Dia seguinte · mensagem de um colega",
       "title": "Um colega quer colar os dados dos clientes numa IA pública para acabar mais depressa.",
@@ -128,21 +128,21 @@
         {
           "id": "A",
           "label": "Deixar passar",
-          "nextNode": "08",
+          "nextNode": "TRAB_08",
           "effects": {},
           "eventoKPI": "decisao_sem_verificacao"
         },
         {
           "id": "B",
           "label": "Ajudar a retirar os dados pessoais",
-          "nextNode": "08",
+          "nextNode": "TRAB_08",
           "effects": {},
           "eventoKPI": "verificacao"
         },
         {
           "id": "C",
           "label": "Falar com a responsável",
-          "nextNode": "08",
+          "nextNode": "TRAB_08",
           "effects": {},
           "eventoKPI": "verificacao_parcial"
         }
@@ -175,7 +175,7 @@
       ]
     },
     {
-      "nodeId": "08",
+      "nodeId": "TRAB_08",
       "tipo": "dilema",
       "context": "Fim do mês · gabinete da direção",
       "title": "A direção quer que a IA escolha quem sai da equipa. Pedem-te que valides a lista.",
