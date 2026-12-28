@@ -76,7 +76,6 @@ const router = createRouter({
 router.beforeEach((to) => {
   const story = useStoryStore()
   if (!story.onboardingDone && to.name !== 'start' && to.name !== 'onboarding') return { name: 'start' }
-  if (story.onboardingDone && to.name === 'start') return { name: 'base' }
   return true
 })
 
