@@ -37,19 +37,17 @@ const asDilemma = (node) => {
     if (node.nodeId) {
         return {
             id: node.nodeId,
-            placeholder: node.placeholder ?? false,
-            context: node.title,
+            placeholder: false,
+            context: node.context ?? node.title,
             question: node.title,
             detail: node.text,
             suggestion: node.suggestion ?? '',
             choices: (node.choices ?? []).map((choice) => ({
                 key: choice.key ?? choice.id,
-                own:
-                    choice.own ??
-                    (choice.eventoKPI === 'verificacao' || choice.eventoKPI === 'verificacao_parcial'),
+                own: choice.own ?? choice.eventoKPI !== 'decisao_sem_verificacao',
                 title: choice.label ?? choice.title,
                 text: choice.text ?? '',
-                next: choice.next ?? choice.nextNode ?? null,
+                next: choice.next ?? choice.nextNode ?? null
             })),
         }
     }
