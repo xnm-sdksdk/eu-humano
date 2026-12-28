@@ -3,19 +3,33 @@ import { INIT_RANK } from './gameState'
 import ensino from '@/data/capitulo_ensino.json'
 import trabalho from '@/data/capitulo_trabalho.json'
 
-export const CHAPTERS = {
-    ensino: { label: 'Ensino', level: 1 },
-    trabalho: { label: 'Trabalho', level: 2 }
+const CHAPTERS_DATA = { ensino, trabalho }
+const CHAPTER_IDS = Object.keys(CHAPTERS_DATA)
+
+export const CHAPTERS = Object.fromEntries(
+    CHAPTER_IDS.map((key, index) => [
+        key,
+        {
+            label: key.charAt(0).toUpperCase() + key.slice(1),
+            level: index + 1,
+        },
+    ]),
+)
+
+export const INIT_CHAPTER = CHAPTER_IDS[0]
+
+const rawNodesOf = (chapter) => {
+    const data = CHAPTERS_DATA[chapter]
+    if (!data) return []
+    return [...(data.nos ?? []), ...(data.dilemmas ?? [])]
 }
 
-export const INIT_CHAPTER = 'ensino'
-
-const CHAPTERS_DATA = { ensino, trabalho }
-const CHAPTER_IDS = Object.keys(CHAPTERS)
-
-const rawNodesOf = (chapter) => CHAPTERS_DATA[chapter]?.dilemmas ?? CHAPTERS_DATA[chapter]?.nos ?? []
 const idOf = (node) => node?.id ?? node?.nodeId ?? null
-const startOf = (chapter) => CHAPTERS_DATA[chapter]?.start ?? CHAPTERS_DATA[chapter]?.noInicial ?? null
+
+const startOf = (chapter) => {
+    const data = CHAPTERS_DATA[chapter]
+    return data?.start ?? data?.noInicial ?? null
+}
 
 const asDilemma = (node) => {
     if (!node) return null
@@ -23,18 +37,20 @@ const asDilemma = (node) => {
     if (node.nodeId) {
         return {
             id: node.nodeId,
-            placeholder: false,
+            placeholder: node.placeholder ?? false,
             context: node.title,
             question: node.title,
             detail: node.text,
-            suggestion: '',
+            suggestion: node.suggestion ?? '',
             choices: (node.choices ?? []).map((choice) => ({
                 key: choice.key ?? choice.id,
-                own: choice.own ?? choice.eventoKPI !== 'decisao_sem_verificacao',
+                own:
+                    choice.own ??
+                    (choice.eventoKPI === 'verificacao' || choice.eventoKPI === 'verificacao_parcial'),
                 title: choice.label ?? choice.title,
                 text: choice.text ?? '',
-                next: choice.next ?? choice.nextNode ?? null
-            }))
+                next: choice.next ?? choice.nextNode ?? null,
+            })),
         }
     }
     return node
@@ -51,7 +67,7 @@ export const useStoryStore = defineStore('story', {
         currentChapter: INIT_CHAPTER,
         decisions: [],
         requiredClearance: INIT_RANK,
-        onboardingDone: false
+        onboardingDone: false,
     }),
     getters: {
         ownDecisionRate: (state) => {
@@ -64,8 +80,7 @@ export const useStoryStore = defineStore('story', {
             if (!chapter) return null
             return asDilemma(rawNodesOf(chapter).find((node) => idOf(node) === id))
         },
-        decisionFor: (state) => (id) =>
-            state.decisions.find((decision) => decision.dilemmaId === id),
+        decisionFor: (state) => (id) => state.decisions.find((decision) => decision.dilemmaId === id),
         pendingDilemmaId(state) {
             return (chapter) => {
                 if (!CHAPTERS_DATA[chapter]) return null
@@ -77,7 +92,10 @@ export const useStoryStore = defineStore('story', {
             }
         },
         resumeDilemmaId(state) {
-            return this.pendingDilemmaId(state.currentChapter) ?? startOf(state.currentChapter)
+            const pending = this.pendingDilemmaId(state.currentChapter)
+            if (pending) return pending
+            const hasDecisions = inChapter(state.decisions, state.currentChapter).length > 0
+            return hasDecisions ? null : startOf(state.currentChapter)
         },
         canOpenDilemma(state) {
             return (id) => {
@@ -95,7 +113,7 @@ export const useStoryStore = defineStore('story', {
             const index = decisions.findIndex((decision) => decision.dilemmaId === id)
             const previous = index === -1 ? decisions.length - 1 : index - 1
             return decisions[previous]?.dilemmaId ?? null
-        }
+        },
     },
     actions: {
         registerDecision(dilemmaId, choiceKey) {
@@ -111,7 +129,7 @@ export const useStoryStore = defineStore('story', {
                 this.decisions.push({
                     dilemmaId,
                     choice: choiceKey,
-                    ownDecision: Boolean(choice.own)
+                    ownDecision: Boolean(choice.own),
                 })
             }
             return choice.next ?? null
@@ -123,7 +141,7 @@ export const useStoryStore = defineStore('story', {
         checkClearance() { },
         completeOnboarding() {
             this.onboardingDone = true
-        }
+        },
     },
-    persist: true
+    persist: true,
 })

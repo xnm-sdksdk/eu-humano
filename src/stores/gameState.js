@@ -7,15 +7,25 @@ export const RANKS = {
     combatente: { label: 'Combatente', level: 2 },
     sabotador: { label: 'Sabotador', level: 3 },
     operador: { label: 'Operador', level: 4 },
-    lider_celula: { label: 'Líder de Célula', level: 5 }
+    lider_celula: { label: 'Líder de Célula', level: 5 },
 }
 
-export const INIT_RANK = 'resistente';
+export const INIT_RANK = 'resistente'
 
 const capitulos = {
     ensino: capituloEnsino,
-    trabalho: capituloTrabalho
+    trabalho: capituloTrabalho,
 }
+
+const nodesOf = (data) => {
+    if (Array.isArray(data.nos)) return data.nos
+    if (Array.isArray(data.dilemmas)) return data.dilemmas
+    return []
+}
+
+const idOf = (node) => node.nodeId ?? node.id ?? null
+
+const startOf = (data) => data.noInicial ?? data.start ?? null
 
 export const useGameStateStore = defineStore('gameState', {
     state: () => ({
@@ -25,7 +35,7 @@ export const useGameStateStore = defineStore('gameState', {
         unlockedSkills: [],
         hallucinationRate: 0.6,
         capituloAtual: 'ensino',
-        currentNodeId: 'ENS_00',
+        currentNodeId: null,
         nodes: {},
         variaveis: { sinalHumanidade: 100, bateriaMissao: 100 },
         kpis: {
@@ -34,54 +44,67 @@ export const useGameStateStore = defineStore('gameState', {
             verificacoesParciais: 0,
             missoesConcluidas: 0,
             quizesCertos: 0,
-            quizesTotais: 0
-        }
+            quizesTotais: 0,
+        },
     }),
     getters: {
         rank: (state) => RANKS[state.currentRank] ?? RANKS[INIT_RANK],
-        rankLabel() { return this.rank.label ?? 'Missing Label' },
+        rankLabel() {
+            return this.rank.label ?? 'Missing Label'
+        },
         currentNode: (state) => state.nodes[state.currentNodeId] ?? null,
-        inMission() { return this.currentNode?.tipo === 'desafio' },
+        inMission() {
+            return this.currentNode?.tipo === 'desafio'
+        },
     },
     actions: {
         async loadChapter(chapter) {
             const data = capitulos[chapter]
             if (!data) return
+
             this.capituloAtual = chapter
-            if (Array.isArray(data.nos)) {
-                this.nodes = Object.fromEntries(data.nos.map((n) => [n.nodeId, n]))
-                this.currentNodeId = data.noInicial
-            } else {
-                this.nodes = {}
-                this.currentNodeId = null
-            }
+            const nodes = nodesOf(data)
+
+            this.nodes = Object.fromEntries(nodes.map((node) => [idOf(node), node]))
+            this.currentNodeId = startOf(data)
         },
         applyChoice(choice) {
             for (const [variavel, delta] of Object.entries(choice.effects ?? {})) {
                 if (typeof this.variaveis[variavel] === 'number') {
                     this.variaveis[variavel] += delta
+                } else {
+                    this.variaveis[variavel] = delta
                 }
             }
+
             if (choice.badge && !this.userBadges.includes(choice.badge)) {
                 this.userBadges.push(choice.badge)
             }
+
             this.kpis.decisoes++
             if (choice.eventoKPI === 'verificacao') this.kpis.verificacoes++
             if (choice.eventoKPI === 'verificacao_parcial') this.kpis.verificacoesParciais++
-            this.currentNodeId = choice.nextNode
+
+            this.currentNodeId = choice.nextNode ?? choice.next ?? null
         },
         addScore(points) {
             this.playerScore += points
         },
-        addBadges() { },
+        addBadges(badge) {
+            if (badge && !this.userBadges.includes(badge)) {
+                this.userBadges.push(badge)
+            }
+        },
         updateHallucinationRate(delta = 0) {
             this.hallucinationRate = Math.min(1, Math.max(0, this.hallucinationRate + delta))
         },
         promoteRank() { },
         unlockAbility(ability) {
-            if (ability && !this.unlockedSkills.includes(ability)) this.unlockedSkills.push(ability)
-        }
+            if (ability && !this.unlockedSkills.includes(ability)) {
+                this.unlockedSkills.push(ability)
+            }
+        },
     },
 
-    persist: true
+    persist: true,
 })

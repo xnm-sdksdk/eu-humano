@@ -4,13 +4,19 @@ import ensino from '@/data/capitulo_ensino.json'
 import trabalho from '@/data/capitulo_trabalho.json'
 import final from '@/data/quiz_final.json'
 
-const QUIZ_PASS_RATE = 0.7
+const DEFAULT_QUIZ_PASS_RATE = 0.7
 
 const normalizeQuiz = (capitulo, title, heading) => {
     if (capitulo.quiz) return capitulo.quiz
     if (Array.isArray(capitulo.nos)) {
         const questions = capitulo.nos.flatMap((no) => no.quiz ?? [])
-        return { title, heading, requires: null, questions }
+        return {
+            title,
+            heading,
+            requires: null,
+            questions,
+            passRate: capitulo.passRate,
+        }
     }
     return null
 }
@@ -18,33 +24,42 @@ const normalizeQuiz = (capitulo, title, heading) => {
 export const QUIZZES = {
     ensino: normalizeQuiz(ensino, 'Quiz do capítulo · Ensino', 'Capítulo_1 ensino'),
     trabalho: normalizeQuiz(trabalho, 'Quiz do capítulo · Trabalho', 'Capítulo_2 trabalho'),
-    final
+    final,
 }
 
 export const quizTarget = (id) => {
     const quiz = QUIZZES[id]
     if (!quiz) return 0
-    return Math.ceil(quiz.questions.length * QUIZ_PASS_RATE)
+    const rate = quiz.passRate ?? DEFAULT_QUIZ_PASS_RATE
+    return Math.ceil(quiz.questions.length * rate)
 }
+
+const countMissions = (data) =>
+    (data.nos ?? data.dilemmas ?? []).filter((node) => node.tipo === 'desafio' || node.question)
+        .length
+
+const TOTAL_MISSIONS = countMissions(ensino) + countMissions(trabalho)
 
 export const useMissionStore = defineStore('mission', {
     state: () => ({
-        currentMission: 0,
+        currentMission: null,
         activeMission: null,
         userValidations: {},
         markedExpressions: {},
         consultedDocs: {},
         missionStarted: 0,
         reportArchive: [],
-        quizResults: {}
+        quizResults: {},
     }),
     getters: {
         verificationRate() {
-            const total = Object.keys(this.userValidations).length
-            return total ? 1 : null
+            if (!this.missionStarted) return null
+            const verified = Object.keys(this.consultedDocs).length
+            return Math.round((verified / this.missionStarted) * 100)
         },
         completionRate() {
-            return this.reportArchive.length ? this.reportArchive.length / 3 : null
+            if (!TOTAL_MISSIONS) return null
+            return Math.min(100, Math.round((this.reportArchive.length / TOTAL_MISSIONS) * 100))
         },
         accuracyRate() {
             const ids = Object.keys(QUIZZES).filter((id) => QUIZZES[id])
@@ -60,7 +75,7 @@ export const useMissionStore = defineStore('mission', {
                 correct,
                 total,
                 rate: Math.round((correct / total) * 100),
-                passed: correct >= quizTarget(id)
+                passed: correct >= quizTarget(id),
             }
         },
         canOpenQuiz() {
@@ -76,21 +91,24 @@ export const useMissionStore = defineStore('mission', {
                     .filter((id) => QUIZZES[id])
                     .find((id) => !this.quizResult(id)?.passed) ?? 'final'
             )
-        }
+        },
     },
     actions: {
         loadMission(missionData) {
             this.activeMission = missionData
         },
         startMission(id) {
-            this.currentMission = Number(id) || this.currentMission
+            if (this.activeMission === id) return
+            this.currentMission = id
             this.activeMission = id
             this.missionStarted += 1
         },
         consultDoc(missionId, docId) {
             const key = String(missionId)
             this.consultedDocs[key] ??= []
-            if (!this.consultedDocs[key].includes(docId)) this.consultedDocs[key].push(docId)
+            if (!this.consultedDocs[key].includes(docId)) {
+                this.consultedDocs[key].push(docId)
+            }
         },
         validateClaim(claimId, isHallucination) {
             this.userValidations[claimId] = Boolean(isHallucination)
@@ -103,20 +121,24 @@ export const useMissionStore = defineStore('mission', {
             }
         },
         archiveReport(missionId) {
-            if (!this.reportArchive.includes(missionId)) this.reportArchive.push(missionId)
+            if (!this.reportArchive.includes(missionId)) {
+                this.reportArchive.push(missionId)
+            }
         },
         completeMission(payload) {
             const id = typeof payload === 'object' && payload !== null ? payload.missao : payload
             this.archiveReport(id)
-            this.currentMission = Math.max(this.currentMission, Number(id) || 0)
-            this.missionStarted += 1
+            this.currentMission = id
+            this.activeMission = null
         },
         submitQuiz(id, correct) {
             if (!QUIZZES[id]) return
             this.quizResults[id] = Math.max(correct, this.quizResults[id] ?? 0)
             const story = useStoryStore()
-            if (id === story.currentChapter && this.quizResult(id)?.passed) story.advanceChapter()
-        }
+            if (id === story.currentChapter && this.quizResult(id)?.passed) {
+                story.advanceChapter()
+            }
+        },
     },
-    persist: true
+    persist: true,
 })
