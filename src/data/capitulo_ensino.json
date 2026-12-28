@@ -230,7 +230,7 @@
           "id": "choice_C",
           "label": "Testar apenas o fluxo principal",
           "nextNode": "ENS_04",
-          "effects": { "sinalHumanidade": 0 },
+          "effects": { "sinalHumanidade": 0, "bateriaMissao": 0 },
           "eventoKPI": "verificacao_parcial"
         }
       ],

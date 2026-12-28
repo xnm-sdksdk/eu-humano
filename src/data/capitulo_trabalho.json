@@ -15,21 +15,21 @@
           "id": "A",
           "label": "Enviar o relatório como está",
           "nextNode": "TRAB_06",
-          "effects": {},
+          "effects": { "sinalHumanidade": -10, "bateriaMissao": 10 },
           "eventoKPI": "decisao_sem_verificacao"
         },
         {
           "id": "B",
           "label": "Confirmar os números primeiro",
           "nextNode": "TRAB_07",
-          "effects": {},
+          "effects": { "sinalHumanidade": 10, "bateriaMissao": -5 },
           "eventoKPI": "verificacao"
         },
         {
           "id": "C",
           "label": "Enviar com um aviso",
           "nextNode": "TRAB_07",
-          "effects": {},
+          "effects": { "sinalHumanidade": -2, "bateriaMissao": 2 },
           "eventoKPI": "verificacao_parcial"
         }
       ],
@@ -72,21 +72,21 @@
           "id": "A",
           "label": "Culpar o sistema",
           "nextNode": "TRAB_08",
-          "effects": {},
+          "effects": { "sinalHumanidade": -10, "bateriaMissao": 10 },
           "eventoKPI": "decisao_sem_verificacao"
         },
         {
           "id": "B",
           "label": "Assumir que não verificaste",
           "nextNode": "TRAB_08",
-          "effects": {},
+          "effects": { "sinalHumanidade": 10, "bateriaMissao": -5 },
           "eventoKPI": "verificacao"
         },
         {
           "id": "C",
           "label": "Pedir uma pausa para confirmar",
           "nextNode": "TRAB_08",
-          "effects": {},
+          "effects": { "sinalHumanidade": -2, "bateriaMissao": 2 },
           "eventoKPI": "verificacao_parcial"
         }
       ],
@@ -129,21 +129,21 @@
           "id": "A",
           "label": "Deixar passar",
           "nextNode": "TRAB_08",
-          "effects": {},
+          "effects": { "sinalHumanidade": -10, "bateriaMissao": 10 },
           "eventoKPI": "decisao_sem_verificacao"
         },
         {
           "id": "B",
           "label": "Ajudar a retirar os dados pessoais",
           "nextNode": "TRAB_08",
-          "effects": {},
+          "effects": { "sinalHumanidade": 10, "bateriaMissao": -5 },
           "eventoKPI": "verificacao"
         },
         {
           "id": "C",
           "label": "Falar com a responsável",
           "nextNode": "TRAB_08",
-          "effects": {},
+          "effects": { "sinalHumanidade": -2, "bateriaMissao": 2 },
           "eventoKPI": "verificacao_parcial"
         }
       ],
@@ -185,22 +185,22 @@
         {
           "id": "A",
           "label": "Validar a lista",
-          "nextNode": null,
-          "effects": {},
+          "nextNode": "FIM_TRABALHO",
+          "effects": { "sinalHumanidade": -10, "bateriaMissao": 10 },
           "eventoKPI": "decisao_sem_verificacao"
         },
         {
           "id": "B",
           "label": "Pedir os critérios antes de assinar",
-          "nextNode": null,
-          "effects": {},
+          "nextNode": "FIM_TRABALHO",
+          "effects": { "sinalHumanidade": 10, "bateriaMissao": -5 },
           "eventoKPI": "verificacao"
         },
         {
           "id": "C",
           "label": "Recusar validar",
-          "nextNode": null,
-          "effects": {},
+          "nextNode": "FIM_TRABALHO",
+          "effects": { "sinalHumanidade": -2, "bateriaMissao": 2 },
           "eventoKPI": "verificacao_parcial"
         }
       ],
@@ -230,6 +230,13 @@
           "explicacao": "O texto saiu em teu nome. Corrigir depressa protege mais a confiança do que esconder."
         }
       ]
+    },
+    {
+      "nodeId": "FIM_TRABALHO",
+      "tipo": "fim",
+      "title": "Fim do capítulo Trabalho",
+      "text": "Chegaste ao fim do capítulo Trabalho. O quiz final está disponível.",
+      "choices": []
     }
   ]
 }
