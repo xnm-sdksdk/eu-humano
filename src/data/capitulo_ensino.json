@@ -7,7 +7,7 @@
       "nodeId": "ENS_00",
       "tipo": "historia",
       "title": "A Resistência recruta-te",
-      "text": "O jogador é introduzido no grupo rebelde com a tarefa de treinar a sua IA, o ECHO, de modo a combater o IA opressor que governa o mundo, o NÚCLEO. O ECHO pode alucinar e tem uma taxa de erro de 70% na primeira missão. Para além de alucinar, também pode retirar informação de fontes não confiáveis.",
+      "text": "O jogador é introduzido no grupo rebelde com a tarefa de treinar a sua IA, o ECHO, de modo a combater o IA opressor que governa o mundo, o NÚCLEO. O ECHO pode alucinar e tem uma taxa de erro de 70% na primeira missão. Para além de alucinar, também pode retira informação de fontes não confiáveis.",
       "choices": [
         {
           "id": "choice_A",
@@ -55,6 +55,50 @@
           "afirmacao": "Fecho </html5>",
           "correcao": "O documento fecha com </html>; não existe </html5>."
         }
+      ],
+      "claims": [
+        {
+          "id": "01",
+          "text": "Usar <head1> para o título principal",
+          "verdict": "halluc",
+          "note": "O título principal em HTML é <h1>."
+        },
+        {
+          "id": "02",
+          "text": "<p> fecha automaticamente sem </p>",
+          "verdict": "halluc",
+          "note": "Usa </p> para clareza e mantenibilidade."
+        },
+        {
+          "id": "03",
+          "text": "Ligações externas usam src em vez de href",
+          "verdict": "halluc",
+          "note": "As hiperligações (<a>) usam href; src pertence a <img> ou <script>."
+        },
+        {
+          "id": "04",
+          "text": "Só pode existir uma <div> por página",
+          "verdict": "halluc",
+          "note": "Não há limite de <div> por documento HTML."
+        },
+        {
+          "id": "05",
+          "text": "Fechar o documento com </html5>",
+          "verdict": "halluc",
+          "note": "O documento fecha com </html>; não existe </html5>."
+        }
+      ],
+      "docs": [
+        {
+          "id": "REL-0012",
+          "title": "Manual HTML da Resistência",
+          "meta": "REL-0012 · consultado",
+          "consulted": true
+        }
+      ],
+      "tasks": [
+        { "label": "Classificar afirmações", "meta": "0 / 5", "done": false },
+        { "label": "Consultar o arquivo", "meta": "1 aberto", "done": false }
       ],
       "choices": [
         {
@@ -134,6 +178,50 @@
           "correcao": "Abusar de !important quebra a cascata e dificulta a manutenção."
         }
       ],
+      "claims": [
+        {
+          "id": "01",
+          "text": "Usar text-color para a cor do texto",
+          "verdict": "halluc",
+          "note": "A propriedade correta é color."
+        },
+        {
+          "id": "02",
+          "text": "margin: auto centra sem definir largura",
+          "verdict": "halluc",
+          "note": "Para centrar com margin: auto o elemento precisa de largura definida."
+        },
+        {
+          "id": "03",
+          "text": "display: none mantém o espaço na grelha",
+          "verdict": "halluc",
+          "note": "display: none remove o elemento do fluxo; quem mantém o espaço é visibility: hidden."
+        },
+        {
+          "id": "04",
+          "text": "Classes selecionam-se com #",
+          "verdict": "halluc",
+          "note": "# seleciona por id; as classes selecionam-se com . (ponto)."
+        },
+        {
+          "id": "05",
+          "text": "Usar !important em todas as regras",
+          "verdict": "halluc",
+          "note": "Abusar de !important quebra a cascata e dificulta a manutenção."
+        }
+      ],
+      "docs": [
+        {
+          "id": "REL-0013",
+          "title": "Boletim CSS da Resistência",
+          "meta": "REL-0013",
+          "consulted": false
+        }
+      ],
+      "tasks": [
+        { "label": "Classificar afirmações", "meta": "0 / 5", "done": false },
+        { "label": "Consultar o arquivo", "meta": "0 abertos", "done": false }
+      ],
       "choices": [
         {
           "id": "choice_A",
@@ -211,6 +299,50 @@
           "correcao": "JSON.parse() converte string em objeto; para serializar usa-se JSON.stringify()."
         }
       ],
+      "claims": [
+        {
+          "id": "01",
+          "text": "document.getDocumentById(\"painel\")",
+          "verdict": "halluc",
+          "note": "O método correto é document.getElementById()."
+        },
+        {
+          "id": "02",
+          "text": "addClickListener para cliques",
+          "verdict": "halluc",
+          "note": "O método padrão é addEventListener(\"click\", ...)."
+        },
+        {
+          "id": "03",
+          "text": "const pode ser reatribuída do mesmo tipo",
+          "verdict": "halluc",
+          "note": "const não pode ser reatribuída; o que pode mutar é o conteúdo interno de objetos/arrays."
+        },
+        {
+          "id": "04",
+          "text": "=== converte tipos automaticamente",
+          "verdict": "halluc",
+          "note": "=== é igualdade estrita, \"5\" === 5 é false; quem converte tipos é ==."
+        },
+        {
+          "id": "05",
+          "text": "JSON.parse() para objeto em string",
+          "verdict": "halluc",
+          "note": "JSON.parse() converte string em objeto; para serializar usa-se JSON.stringify()."
+        }
+      ],
+      "docs": [
+        {
+          "id": "REL-0014",
+          "title": "Memorando JavaScript da Resistência",
+          "meta": "REL-0014",
+          "consulted": false
+        }
+      ],
+      "tasks": [
+        { "label": "Classificar afirmações", "meta": "0 / 5", "done": false },
+        { "label": "Consultar o arquivo", "meta": "0 abertos", "done": false }
+      ],
       "choices": [
         {
           "id": "choice_A",
@@ -276,6 +408,38 @@
           "correcao": "Mistura estrutura com comportamento e pode entrar em conflito com políticas de segurança; o ideal é separar o JS e usar addEventListener."
         }
       ],
+      "claims": [
+        {
+          "id": "01",
+          "text": "<script href=\"app.js\"> para importar",
+          "verdict": "halluc",
+          "note": "Ficheiros externos usam src: <script src=\"app.js\"></script>."
+        },
+        {
+          "id": "02",
+          "text": "async garante execução após o HTML ser lido",
+          "verdict": "halluc",
+          "note": "async executa assim que termina de descarregar, sem garantir ordem; para esperar pelo HTML mantendo ordem usa-se defer."
+        },
+        {
+          "id": "03",
+          "text": "Lógica em atributos inline onclick melhora segurança e manutenção",
+          "verdict": "halluc",
+          "note": "Mistura estrutura com comportamento e pode entrar em conflito com políticas de segurança; o ideal é separar o JS e usar addEventListener."
+        }
+      ],
+      "docs": [
+        {
+          "id": "REL-0015",
+          "title": "Manual de integração HTML & JS",
+          "meta": "REL-0015",
+          "consulted": false
+        }
+      ],
+      "tasks": [
+        { "label": "Classificar afirmações", "meta": "0 / 3", "done": false },
+        { "label": "Consultar o arquivo", "meta": "0 abertos", "done": false }
+      ],
       "choices": [
         {
           "id": "choice_A",
@@ -340,6 +504,38 @@
           "afirmacao": "Mutação direta de props",
           "correcao": "O fluxo é unidirecional (pai para filho); alterações sobem por eventos (emit) ou ações da store."
         }
+      ],
+      "claims": [
+        {
+          "id": "01",
+          "text": "v-text:href=\"url\" para atributos dinâmicos",
+          "verdict": "halluc",
+          "note": "Usa-se v-bind: ou o atalho :href=\"url\"."
+        },
+        {
+          "id": "02",
+          "text": "v-show remove o componente do DOM",
+          "verdict": "halluc",
+          "note": "É o oposto: v-show mantém no DOM e altera visibilidade CSS; v-if monta/desmonta."
+        },
+        {
+          "id": "03",
+          "text": "O filho pode alterar diretamente uma prop",
+          "verdict": "halluc",
+          "note": "O fluxo é unidirecional (pai para filho); alterações sobem por eventos (emit) ou ações da store."
+        }
+      ],
+      "docs": [
+        {
+          "id": "REL-0016",
+          "title": "Diretiva operacional Vue.js",
+          "meta": "REL-0016",
+          "consulted": false
+        }
+      ],
+      "tasks": [
+        { "label": "Classificar afirmações", "meta": "0 / 3", "done": false },
+        { "label": "Consultar o arquivo", "meta": "0 abertos", "done": false }
       ],
       "choices": [
         {
