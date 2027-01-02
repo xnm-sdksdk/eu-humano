@@ -28,7 +28,7 @@ const finished = ref(false)
 const heading = useTemplateRef('heading')
 
 const quiz = computed(() => QUIZZES[props.id] ?? null)
-const total = computed(() => quiz.value.questions.length)
+const total = computed(() => quiz.value?.questions.length ?? 0)
 const target = computed(() => quizTarget(props.id))
 const number = computed(() => answers.value.length + (answered.value ? 0 : 1))
 const question = computed(() => quiz.value?.questions[number.value - 1] ?? null)
@@ -96,6 +96,7 @@ const titleGlow = 'text-shadow-red-glow'
 
 <template>
   <GameScreen
+    v-if="quiz"
     :chapter="id === 'ensino' ? 'Capítulo 1 · Ensino' : 'Capítulo 2 · Trabalho'"
     :context="quiz.title"
   >

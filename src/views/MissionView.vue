@@ -38,7 +38,7 @@ const submit = () => {
     game.addScore(points)
   }
   game.kpis.missoesConcluidas = (game.kpis.missoesConcluidas ?? 0) + 1
-  router.push('/mission/${nodeId}/result')
+  router.push(`/mission/${nodeId}/result`)
 }
 
 const verdicts = ref({})
@@ -195,8 +195,14 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
           <div class="flex flex-col gap-3">
             <span class="text-text-muted mono-meta">Taxa de alucinação</span>
             <div class="flex flex-col gap-3">
-              <span class="text-red-text display-xl">58%</span>
-              <SegmentBar :value="58" :previous="60" class="h-5" />
+              <span class="text-red-text display-xl"
+                >{{ Math.round(game.hallucinationRate * 100) }}%</span
+              >
+              <SegmentBar
+                :value="Math.round(game.hallucinationRate * 100)"
+                :previous="Math.round(game.hallucinationRate * 100)"
+                class="h-5"
+              />
             </div>
           </div>
         </div>

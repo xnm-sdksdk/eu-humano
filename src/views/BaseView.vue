@@ -71,7 +71,7 @@ const CHAPTERS = computed(() => {
     missions.push(quizRow(ch.id, 'Q'))
     return {
       id: ch.id,
-      label: ch.label,
+      label: ch.id.charAt(0).toUpperCase() + ch.id.slice(1),
       title:
         ch.id === 'ensino'
           ? 'Alucinações evidentes e fontes falsas'
