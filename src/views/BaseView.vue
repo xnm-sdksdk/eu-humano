@@ -1,9 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue'
-import BaseButton from '@/components/atoms/BaseButton.vue'
 import BaseTab from '@/components/atoms/BaseTab.vue'
-import ArchiveEntry from '@/components/molecules/ArchiveEntry.vue'
-import BlockGauge from '@/components/molecules/BlockGauge.vue'
 import MissionRow from '@/components/molecules/MissionRow.vue'
 import StatRow from '@/components/molecules/StatRow.vue'
 import TabList from '@/components/molecules/TabList.vue'
@@ -102,6 +99,7 @@ const chapter = computed(() => CHAPTERS.value.find((c) => c.id === activeId.valu
           <div class="flex flex-col gap-3">
             <p class="text-text-muted mono-meta">Patente</p>
             <p class="text-red-text display-l text-shadow-red-glow">{{ game.rankLabel }}</p>
+            <p class="text-text-secondary mono-meta">{{ game.playerScore }} pts</p>
             <span class="flex gap-1" aria-hidden="true">
               <span
                 v-for="(color, index) in RANK_BLOCKS"

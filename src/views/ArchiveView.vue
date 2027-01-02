@@ -69,9 +69,9 @@ const FILTERS = [
   { value: 'trabalho', label: 'Trabalho' },
 ]
 
-const filter = ref('all')
+const filter = ref('')
 const query = ref('')
-const selectedId = ref('REL-0012')
+const selectedId = ref(null)
 
 const countFor = (value) =>
   value === 'all' ? REPORTS.length : REPORTS.filter((r) => r.chapter === value).length

@@ -28,6 +28,7 @@ const submit = () => {
     missao: nodeId,
     verdicts: { ...verdicts.value },
   })
+  game.addScore(100)
   game.kpis.missoesConcluidas = (game.kpis.missoesConcluidas ?? 0) + 1
   router.push('/mission/result')
 }

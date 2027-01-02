@@ -6,7 +6,9 @@ import KeyCap from '@/components/atoms/KeyCap.vue'
 import AppWindow from '@/components/organisms/AppWindow.vue'
 import GameScreen from '@/components/templates/GameScreen.vue'
 import { QUIZZES, quizTarget, useMissionStore } from '@/stores/mission'
+import { useGameStateStore } from '@/stores/gameState'
 
+const game = useGameStateStore()
 const props = defineProps({
   id: { type: String, required: true },
 })
@@ -78,6 +80,7 @@ const submit = () => {
   }
   if (isLast.value) {
     finished.value = true
+    if (passed.value) game.addScore(140)
   } else {
     answered.value = false
     picked.value = null

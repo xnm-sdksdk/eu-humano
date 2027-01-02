@@ -3,11 +3,11 @@ import capituloEnsino from '../data/capitulo_ensino.json'
 import capituloTrabalho from '../data/capitulo_trabalho.json'
 
 export const RANKS = {
-    resistente: { label: 'Resistente', level: 1 },
-    combatente: { label: 'Combatente', level: 2 },
-    sabotador: { label: 'Sabotador', level: 3 },
-    operador: { label: 'Operador', level: 4 },
-    lider_celula: { label: 'Líder de Célula', level: 5 },
+    resistente: { label: 'Resistente', level: 1, minPoints: 0 },
+    combatente: { label: 'Combatente', level: 2, minPoints: 200 },
+    sabotador: { label: 'Sabotador', level: 3, minPoints: 500 },
+    operador: { label: 'Operador', level: 4, minPoints: 900 },
+    lider_celula: { label: 'Líder de Célula', level: 5, minPoints: 1300 },
 }
 
 export const INIT_RANK = 'resistente'
@@ -48,7 +48,14 @@ export const useGameStateStore = defineStore('gameState', {
         },
     }),
     getters: {
-        rank: (state) => RANKS[state.currentRank] ?? RANKS[INIT_RANK],
+        rank() {
+            const score = this.playerScore
+            let current = RANKS[INIT_RANK]
+            for (const key in RANKS) {
+                if (score >= RANKS[key].minPoints) current = RANKS[key]
+            }
+            return current
+        },
         rankLabel() {
             return this.rank.label ?? 'Missing Label'
         },

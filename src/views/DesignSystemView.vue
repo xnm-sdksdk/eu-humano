@@ -21,9 +21,10 @@ import CrtGlass from '@/components/organisms/CrtGlass.vue'
 import HudBackground from '@/components/organisms/HudBackground.vue'
 import MenuBar from '@/components/organisms/MenuBar.vue'
 import StatusBar from '@/components/organisms/StatusBar.vue'
+import { useGameStateStore } from '@/stores/gameState'
 
+const game = useGameStateStore()
 const icons = ['lock', 'circle-check', 'circle', 'file-text', 'check', 'x', 'arrow-right', 'cpu']
-
 const now = ref(new Date())
 const hours = computed(() => String(now.value.getHours()).padStart(2, '0'))
 const minutes = computed(() => String(now.value.getMinutes()).padStart(2, '0'))
@@ -190,8 +191,8 @@ const windowOpen = ref(true)
           chapter="Capítulo 1 · Ensino"
           :items="screens"
           :time="`${hours}:${minutes}:${seconds}`"
-          points="1 240"
-          rank="Resistente"
+          :points="game.playerScore"
+          :rank="game.rankLabel"
         />
 
         <AppWindow
