@@ -58,7 +58,12 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 </script>
 
 <template>
-  <GameScreen chapter="Prólogo · Recrutamento" context="Cena 2 de 3" points="0" rank="Sem patente">
+  <GameScreen
+    chapter="Prólogo · Recrutamento"
+    context="Cena 2 de 3"
+    :points="gameState.points"
+    :rank="gameState.rankLabel"
+  >
     <h1 class="sr-only">Recrutamento</h1>
     <div class="flex min-h-0 flex-1 gap-5 p-5">
       <div class="relative flex min-w-0 flex-1 flex-col">
