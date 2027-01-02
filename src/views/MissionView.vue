@@ -32,7 +32,12 @@ const submit = () => {
       points -= 10
     }
   })
-  const passed = points > 0
+  const totalClaims = nodeSearch.value.claims.length
+  const correctClaims = nodeSearch.value.claims.filter(
+    (claim) => verdicts.value[claim.id] === claim.verdict,
+  ).length
+  const passed = correctClaims === totalClaims
+
   if (passed) {
     missionStore.completeMission({ missao: nodeId, verdicts: { ...verdicts.value } })
     game.addScore(points)
