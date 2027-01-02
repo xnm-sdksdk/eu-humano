@@ -37,10 +37,9 @@ const STATS = computed(() => [
     value: `${game.kpis.verificacoes}/${game.kpis.decisoes || 0}`,
   },
   { label: 'Decisões próprias', hint: 'sem seguir a IA', value: `${story.ownDecisionRate ?? 0}%` },
-  { label: 'Missões concluídas', hint: '', value: `${game.kpis.missoesConcluidas ?? 0}` },
+  { label: 'Missões concluídas', hint: '', value: `${mission.reportArchive.length}` },
 ])
 
-// Rank progress, one block per rank: reached, current, still to reach
 const rankOrder = Object.keys(RANKS)
 const RANK_BLOCKS = computed(() =>
   rankOrder.map((key, index) => {
