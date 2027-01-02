@@ -4,15 +4,15 @@ import CrtGlass from '@/components/organisms/CrtGlass.vue'
 import HudBackground from '@/components/organisms/HudBackground.vue'
 import MenuBar from '@/components/organisms/MenuBar.vue'
 import StatusBar from '@/components/organisms/StatusBar.vue'
+import { useGameStateStore } from '@/stores/gameState'
 
+const game = useGameStateStore()
 const props = defineProps({
   menu: { type: Boolean, default: true },
-  chapter: { type: String, default: 'Capítulo 1 · Ensino' },
+  chapter: { type: String, default: '' },
   nav: { type: Boolean, default: false },
   context: { type: String, default: '' },
   time: { type: String, default: '' },
-  points: { type: String, default: '1 240' },
-  rank: { type: String, default: 'Resistente' },
   activeScreen: { type: String, default: '' },
   modal: { type: Boolean, default: false },
 })
@@ -71,13 +71,12 @@ const SHORTCUTS = [
 
     <MenuBar
       v-if="menu"
-      :inert="modal"
       :chapter="chapter"
       :items="nav ? screens : []"
       :context="context"
       :time="currentTime"
-      :points="points"
-      :rank="rank"
+      :points="game.playerScore"
+      :rank="game.rankLabel"
     />
 
     <main
