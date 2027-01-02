@@ -25,7 +25,7 @@ const status = computed(() =>
     class="grid h-10 grid-cols-[1fr_auto_1fr] items-center gap-6 bg-red-main px-4 text-red-on"
   >
     <div class="flex min-w-0 items-center gap-4">
-      <p class="whitespace-nowrap display-s">EU, HUMANO</p>
+      <RouterLink to="/base" class="whitespace-nowrap display-s">EU, HUMANO</RouterLink>
       <template v-if="chapter">
         <span class="mono-label" aria-hidden="true">│</span>
         <p class="truncate uppercase pixel-label">
