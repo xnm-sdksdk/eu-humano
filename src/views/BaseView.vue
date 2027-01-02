@@ -12,6 +12,8 @@ import GameScreen from '@/components/templates/GameScreen.vue'
 import { QUIZZES, useMissionStore } from '@/stores/mission'
 import { RANKS, useGameStateStore } from '@/stores/gameState'
 import { useStoryStore } from '@/stores/story'
+import ensino from '@/data/capitulo_ensino.json'
+import trabalho from '@/data/capitulo_trabalho.json'
 
 const game = useGameStateStore()
 const story = useStoryStore()
@@ -51,51 +53,45 @@ const RANK_BLOCKS = computed(() =>
   }),
 )
 
-const CHAPTERS = computed(() => [
-  {
-    id: 'ensino',
-    label: 'Capítulo 1 · Ensino',
-    locked: false,
-    title: 'Alucinações evidentes e fontes falsas',
-    intro: 'Passa o quiz do capítulo com 70% ou mais para desbloquear o Trabalho.',
-    missions: [
-      { number: '01', title: 'Censo escolar 2070', meta: '94% · +140 pts', state: 'done' },
-      {
-        number: '02',
-        title: 'Comunicado sobre exames automáticos',
-        meta: '78% · +100 pts',
-        state: 'done',
-      },
-      {
-        number: '03',
-        title: 'Relatório de aproveitamento escolar',
-        meta: '2 de 4 afirmações',
+const CHAPTERS = computed(() => {
+  const chapters = [
+    {
+      id: 'ensino',
+      data: ensino,
+    },
+    {
+      id: 'trabalho',
+      data: trabalho,
+    },
+  ]
+
+  return chapters.map((ch) => {
+    const missions = (ch.data.nos ?? [])
+      .filter((no) => no.tipo === 'desafio')
+      .map((no, index) => ({
+        number: String(index + 1).padStart(2, 0),
+        title: no.title,
+        meta: '',
         state: 'current',
-        to: '/mission/alert',
-      },
-      {
-        number: '04',
-        title: 'Manual de história, edição 2071',
-        meta: 'requer 1 500 pts',
-        state: 'locked',
-      },
-      quizRow('ensino', 'Q'),
-    ],
-  },
-  {
-    id: 'trabalho',
-    label: 'Capítulo 2 · Trabalho',
-    locked: !mission.canOpenQuiz('trabalho'),
-    title: 'Fontes credíveis e erros escondidos',
-    intro: 'Passa o quiz do capítulo com 70% ou mais para desbloquear o quiz final.',
-    missions: [quizRow('trabalho', 'Q'), quizRow('final', 'F', 'passa o quiz do Trabalho')],
-  },
-])
+        to: `/mission/${no.nodeId}`,
+      }))
+    missions.push(quizRow(ch.id, 'Q'))
+    return {
+      id: ch.id,
+      label: ch.label,
+      title:
+        ch.id === 'ensino'
+          ? 'Alucinações evidentes e fontes falsas'
+          : 'Fontes credíveis e erros escondidos',
+      intro: '',
+      missions,
+    }
+  })
+})
 
 const activeId = ref('ensino')
 const chapter = computed(() => CHAPTERS.value.find((c) => c.id === activeId.value))
 </script>
-
 <template>
   <GameScreen nav>
     <h1 class="sr-only">Base da célula</h1>
@@ -110,15 +106,11 @@ const chapter = computed(() => CHAPTERS.value.find((c) => c.id === activeId.valu
               <span
                 v-for="(color, index) in RANK_BLOCKS"
                 :key="index"
-                class="h-1 flex-1 forced-colors:border forced-colors:border-[CanvasText]"
+                class="h-1 flex-1"
                 :class="color"
               />
             </span>
-            <p class="text-text-secondary mono-meta">
-              Próxima: Combatente · faltam 260 pts e 80% de precisão
-            </p>
           </div>
-
           <div>
             <StatRow
               v-for="stat in STATS"
@@ -128,15 +120,6 @@ const chapter = computed(() => CHAPTERS.value.find((c) => c.id === activeId.valu
               :value="stat.value"
             />
           </div>
-
-          <div class="flex-1" />
-
-          <BlockGauge
-            label="IA aliada"
-            caption="Taxa de alucinação"
-            :value="58"
-            note="−2 pts na última missão"
-          />
         </div>
       </AppWindow>
 
@@ -160,7 +143,6 @@ const chapter = computed(() => CHAPTERS.value.find((c) => c.id === activeId.valu
               {{ c.label }}
             </BaseTab>
           </TabList>
-
           <div
             id="base-panel"
             role="tabpanel"
@@ -168,9 +150,7 @@ const chapter = computed(() => CHAPTERS.value.find((c) => c.id === activeId.valu
             class="flex flex-col gap-6"
           >
             <div class="flex flex-col gap-2">
-              <h3 class="text-red-text display-m text-shadow-red-glow">
-                {{ chapter.title }}
-              </h3>
+              <h3 class="text-red-text display-m text-shadow-red-glow">{{ chapter.title }}</h3>
               <p class="text-text-secondary mono-body">{{ chapter.intro }}</p>
             </div>
             <ol class="flex flex-col">
@@ -186,18 +166,6 @@ const chapter = computed(() => CHAPTERS.value.find((c) => c.id === activeId.valu
             </ol>
           </div>
         </div>
-      </AppWindow>
-
-      <!-- Latest archive entries -->
-      <AppWindow title="Arquivo" subtitle="Entradas recentes" class="w-[336px] shrink-0">
-        <p class="text-text-muted mono-meta">Entradas recentes no arquivo</p>
-        <ArchiveEntry code="REL-0012" title="Censo escolar 2070">
-          Coimbra tinha 41 escolas em 2070. Hoje restam 9 edifícios ativos.
-        </ArchiveEntry>
-        <ArchiveEntry code="REL-0011" title="Comunicado sobre exames">
-          Os exames passaram a ser corrigidos em 0,2 s. Não há recurso.
-        </ArchiveEntry>
-        <BaseButton variant="link" to="/archive" class="self-start">Abrir arquivo</BaseButton>
       </AppWindow>
     </div>
   </GameScreen>
