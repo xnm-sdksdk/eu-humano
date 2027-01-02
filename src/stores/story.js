@@ -33,9 +33,11 @@ const startOf = (chapter) => {
 
 const asDilemma = (node) => {
     if (!node) return null
+    if (node.claims) return node
     if (node.question) return node
     if (node.nodeId) {
         return {
+            ...node,
             id: node.nodeId,
             placeholder: false,
             context: node.context ?? node.title,
