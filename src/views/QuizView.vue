@@ -73,9 +73,10 @@ const restart = () => {
 const submit = () => {
   if (!picked.value) return
   if (!answered.value) {
-    answers.value.push(correct.value)
+    const newAnswers = [...answers.value, correct.value]
+    answers.value = newAnswers
     answered.value = true
-    if (isLast.value) mission.submitQuiz(props.id, score.value)
+    if (isLast.value) mission.submitQuiz(props.id, newAnswers.filter(Boolean).length)
     return
   }
   if (isLast.value) {

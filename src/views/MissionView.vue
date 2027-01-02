@@ -32,8 +32,11 @@ const submit = () => {
       points -= 10
     }
   })
-  missionStore.completeMission({ missao: nodeId, verdicts: { ...verdicts.value } })
-  game.addScore(points)
+  const passed = points > 0
+  if (passed) {
+    missionStore.completeMission({ missao: nodeId, verdicts: { ...verdicts.value } })
+    game.addScore(points)
+  }
   game.kpis.missoesConcluidas = (game.kpis.missoesConcluidas ?? 0) + 1
   router.push('/mission/${nodeId}/result')
 }
