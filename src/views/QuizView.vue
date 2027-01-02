@@ -27,11 +27,11 @@ const answered = ref(false)
 const finished = ref(false)
 const heading = useTemplateRef('heading')
 
-const quiz = computed(() => QUIZZES[props.id])
+const quiz = computed(() => QUIZZES[props.id] ?? null)
 const total = computed(() => quiz.value.questions.length)
 const target = computed(() => quizTarget(props.id))
 const number = computed(() => answers.value.length + (answered.value ? 0 : 1))
-const question = computed(() => quiz.value.questions[number.value - 1])
+const question = computed(() => quiz.value?.questions[number.value - 1] ?? null)
 const correct = computed(() => picked.value === question.value.answer)
 const score = computed(() => answers.value.filter(Boolean).length)
 const passed = computed(() => score.value >= target.value)
@@ -80,7 +80,7 @@ const submit = () => {
   }
   if (isLast.value) {
     finished.value = true
-    if (passed.value) game.addScore(140)
+    if (passed.value && !mission.quizResult(props.id)?.passed) game.addScore(140)
   } else {
     answered.value = false
     picked.value = null

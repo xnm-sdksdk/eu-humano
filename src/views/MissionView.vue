@@ -43,6 +43,20 @@ const currentClaim = computed(
   () => Object.keys(verdicts.value).find((id) => verdicts.value[id] === null) ?? null,
 )
 
+const missionContext = computed(() => {
+  if (!nodeSearch.value) return ''
+  const id = nodeSearch.value.nodeId || nodeSearch.value.id
+  const number = id?.split('_').pop() || ''
+  return `Missão ${number} · ${nodeSearch.value.title}`
+})
+
+const missionTitle = computed(() => {
+  if (!nodeSearch.value) return ''
+  const id = nodeSearch.value.nodeId || nodeSearch.value.id
+  const number = id?.split('_').pop() || ''
+  return `Missão ${number}: ${nodeSearch.value.title}`
+})
+
 const classify = (id, verdict) => {
   verdicts.value[id] = verdict
 }
@@ -68,21 +82,27 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 </script>
 
 <template>
-  <GameScreen context="Missão 03 · Relatório de aproveitamento escolar">
-    <h1 class="sr-only">Missão 03: análise de relatório</h1>
+  <GameScreen :context="missionContext">
+    <h1 class="sr-only">{{ missionTitle }}</h1>
 
     <div class="flex min-h-0 flex-1 gap-5 p-5">
       <!-- Briefing -->
-      <AppWindow body-class="p-0" title="Missão_03" subtitle="briefing" class="w-80 shrink-0">
+      <AppWindow
+        body-class="p-0"
+        :title="nodeSearch?.title"
+        subtitle="briefing"
+        class="w-80 shrink-0"
+      >
         <div class="flex flex-1 flex-col gap-7 p-5">
           <section aria-labelledby="briefing-objective" class="flex flex-col gap-3">
             <h3 id="briefing-objective" class="text-text-muted mono-meta">Objetivo</h3>
             <p class="text-text-secondary mono-body">
-              O Sistema publicou este relatório sobre as escolas do distrito. Classifica cada
-              afirmação e marca as expressões típicas de IA.
+              {{
+                nodeSearch?.objective ||
+                'Classifica cada afirmação e marca as expressões típicas de IA.'
+              }}
             </p>
           </section>
-
           <section aria-labelledby="briefing-tasks" class="flex flex-col gap-3">
             <h3 id="briefing-tasks" class="text-text-muted mono-meta">Tarefas</h3>
             <ul class="flex flex-col gap-3">
