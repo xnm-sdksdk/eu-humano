@@ -20,9 +20,7 @@ const normalizeQuestion = (q) => ({
 const normalizeQuiz = (capitulo, title, heading) => {
     if (capitulo.quiz) return capitulo.quiz
     if (Array.isArray(capitulo.nos)) {
-        const questions = capitulo.nos.flatMap((no) =>
-            (no.quiz ?? []).map(normalizeQuestion)
-        )
+        const questions = capitulo.nos.flatMap((no) => (no.quiz ?? []).map(normalizeQuestion))
         return { title, heading, requires: null, questions, passRate: capitulo.passRate }
     }
     return null
@@ -57,6 +55,7 @@ export const useMissionStore = defineStore('mission', {
         missionStarted: 0,
         reportArchive: [],
         quizResults: {},
+        lastMissionVerdicts: {},
     }),
     getters: {
         verificationRate() {
@@ -134,9 +133,11 @@ export const useMissionStore = defineStore('mission', {
         },
         completeMission(payload) {
             const id = typeof payload === 'object' && payload !== null ? payload.missao : payload
+            const verdicts = typeof payload === 'object' && payload !== null ? payload.verdicts : null
             this.archiveReport(id)
             this.currentMission = id
             this.activeMission = null
+            if (verdicts) this.lastMissionVerdicts = verdicts
         },
         submitQuiz(id, correct) {
             if (!QUIZZES[id]) return
