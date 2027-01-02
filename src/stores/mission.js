@@ -6,17 +6,24 @@ import final from '@/data/quiz_final.json'
 
 const DEFAULT_QUIZ_PASS_RATE = 0.7
 
+const normalizeQuestion = (q) => ({
+    id: q.id,
+    text: q.pergunta,
+    options: q.opcoes.map((text, index) => ({
+        key: String.fromCharCode(65 + index), // A, B, C, D
+        text,
+    })),
+    answer: q.respostaCorreta,
+    explanation: q.explicacao,
+})
+
 const normalizeQuiz = (capitulo, title, heading) => {
     if (capitulo.quiz) return capitulo.quiz
     if (Array.isArray(capitulo.nos)) {
-        const questions = capitulo.nos.flatMap((no) => no.quiz ?? [])
-        return {
-            title,
-            heading,
-            requires: null,
-            questions,
-            passRate: capitulo.passRate,
-        }
+        const questions = capitulo.nos.flatMap((no) =>
+            (no.quiz ?? []).map(normalizeQuestion)
+        )
+        return { title, heading, requires: null, questions, passRate: capitulo.passRate }
     }
     return null
 }
