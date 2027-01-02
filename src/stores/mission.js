@@ -101,6 +101,9 @@ export const useMissionStore = defineStore('mission', {
         },
     },
     actions: {
+        saveMissionResult(id, verdicts) {
+            this.missionResults[id] = verdicts
+        },
         loadMission(missionData) {
             this.activeMission = missionData
         },

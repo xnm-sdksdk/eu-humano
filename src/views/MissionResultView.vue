@@ -94,7 +94,9 @@ const missionContext = computed(() => {
         <div class="flex flex-col gap-7 p-6">
           <section>
             <h3 class="text-text-muted mono-meta">Pontos de integridade</h3>
-            <p class="text-red-text display-xl">+{{ totalPoints }}</p>
+            <p class="text-red-text display-xl">
+              {{ totalPoints >= 0 ? '+' : '' }}{{ totalPoints }}
+            </p>
           </section>
         </div>
       </AppWindow>

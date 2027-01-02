@@ -32,16 +32,20 @@ const submit = () => {
       points -= 10
     }
   })
+
   const totalClaims = nodeSearch.value.claims.length
   const correctClaims = nodeSearch.value.claims.filter(
     (claim) => verdicts.value[claim.id] === claim.verdict,
   ).length
   const passed = correctClaims === totalClaims
 
+  missionStore.saveMissionResult(nodeId, { ...verdicts.value })
+
   if (passed) {
-    missionStore.completeMission({ missao: nodeId, verdicts: { ...verdicts.value } })
+    missionStore.completeMission(nodeId)
     game.addScore(points)
   }
+
   game.kpis.missoesConcluidas = (game.kpis.missoesConcluidas ?? 0) + 1
   router.push(`/mission/${nodeId}/result`)
 }
