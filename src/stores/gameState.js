@@ -57,7 +57,7 @@ export const useGameStateStore = defineStore('gameState', {
             return current
         },
         rankLabel() {
-            return this.rank.label ?? 'Missing Label'
+            return this.rank.label ?? 'Sem Patente'
         },
         currentNode: (state) => state.nodes[state.currentNodeId] ?? null,
         inMission() {

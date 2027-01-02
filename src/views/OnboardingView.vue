@@ -61,7 +61,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
   <GameScreen
     chapter="Prólogo · Recrutamento"
     context="Cena 2 de 3"
-    :points="gameState.points"
+    :points="gameState.playerScore"
     :rank="gameState.rankLabel"
   >
     <h1 class="sr-only">Recrutamento</h1>
