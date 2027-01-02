@@ -2,9 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import BaseButton from '@/components/atoms/BaseButton.vue'
 import BaseIcon from '@/components/atoms/BaseIcon.vue'
-import HumanMark from '@/components/atoms/HumanMark.vue'
 import KeyCap from '@/components/atoms/KeyCap.vue'
-import AbilityRow from '@/components/molecules/AbilityRow.vue'
 import DocItem from '@/components/molecules/DocItem.vue'
 import AppWindow from '@/components/organisms/AppWindow.vue'
 import ClaimCard from '@/components/screens/mission/ClaimCard.vue'
@@ -27,23 +25,21 @@ const submit = () => {
   if (Object.values(verdicts.value).some((v) => v === null)) return
 
   missionStore.completeMission({
-    missao: 3,
+    missao: nodeId,
     verdicts: { ...verdicts.value },
   })
   game.kpis.missoesConcluidas = (game.kpis.missoesConcluidas ?? 0) + 1
   router.push('/mission/result')
 }
-const glow = '[text-shadow:0_0_12px_rgb(255_42_31/0.6)]'
 
-// Verdicts of claims 01 and 02 are already settled; 03 and 04 are the player's to classify
-const verdicts = ref({ '01': 'valid', '02': 'halluc', '03': null, '04': null })
+const verdicts = ref({})
 const currentClaim = computed(
-  () => Object.keys(verdicts.value).find((number) => verdicts.value[number] === null) ?? null,
+  () => Object.keys(verdicts.value).find((id) => verdicts.value[id] === null) ?? null,
 )
 const classified = computed(() => Object.values(verdicts.value).filter(Boolean).length)
 
-const classify = (number, verdict) => {
-  verdicts.value[number] = verdict
+const classify = (id, verdict) => {
+  verdicts.value[id] = verdict
 }
 
 // V and A classify the current claim, as the footer says
@@ -55,16 +51,15 @@ const onKeydown = (event) => {
   event.preventDefault()
   classify(currentClaim.value, key === 'v' ? 'valid' : 'halluc')
 }
-onMounted(() => window.addEventListener('keydown', onKeydown))
+onMounted(() => {
+  if (nodeSearch.value?.claims) {
+    const initial = {}
+    nodeSearch.value.claims.forEach((c) => (initial[c.id] = null))
+    verdicts.value = initial
+  }
+  window.addEventListener('keydown', onKeydown)
+})
 onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
-
-const tasks = computed(() => [
-  { label: 'Classificar afirmações', meta: `${classified.value} / 4`, done: classified.value > 0 },
-  { label: 'Marcar expressões de IA', meta: '2', done: true },
-  { label: 'Consultar o arquivo', meta: '1 aberto', done: false },
-])
-
-const scale = [0, 20, 40, 60, 80, 100]
 </script>
 
 <template>
@@ -86,7 +81,11 @@ const scale = [0, 20, 40, 60, 80, 100]
           <section aria-labelledby="briefing-tasks" class="flex flex-col gap-3">
             <h3 id="briefing-tasks" class="text-text-muted mono-meta">Tarefas</h3>
             <ul class="flex flex-col gap-3">
-              <li v-for="task in tasks" :key="task.label" class="flex items-center gap-2.5">
+              <li
+                v-for="task in nodeSearch?.tasks"
+                :key="task.label"
+                class="flex items-center gap-2.5"
+              >
                 <BaseIcon
                   :name="task.done ? 'circle-check' : 'circle'"
                   :class="task.done ? 'text-text-secondary' : 'text-text-muted'"
@@ -168,7 +167,7 @@ const scale = [0, 20, 40, 60, 80, 100]
           <div class="flex flex-col gap-3">
             <span class="text-text-muted mono-meta">Taxa de alucinação</span>
             <div class="flex flex-col gap-3">
-              <span class="text-red-text display-xl">{{}}</span>
+              <span class="text-red-text display-xl">58%</span>
               <SegmentBar :value="58" :previous="60" class="h-5" />
             </div>
           </div>
