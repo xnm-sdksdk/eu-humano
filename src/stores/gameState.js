@@ -46,6 +46,11 @@ export const useGameStateStore = defineStore('gameState', {
             quizesCertos: 0,
             quizesTotais: 0,
         },
+        scoring: {
+            correctClaim: 20,
+            correctExpression: 10,
+            falsePositive: -10,
+        },
     }),
     getters: {
         rank() {

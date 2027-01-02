@@ -23,12 +23,17 @@ const nodeSearch = computed(() => story.dilemmaById(nodeId))
 
 const submit = () => {
   if (Object.values(verdicts.value).some((v) => v === null)) return
-
-  missionStore.completeMission({
-    missao: nodeId,
-    verdicts: { ...verdicts.value },
+  let points = 0
+  nodeSearch.value.claims.forEach((claim) => {
+    const userVerdict = verdicts.value[claim.id]
+    if (userVerdict === claim.verdict) {
+      points += 20
+    } else if (userVerdict === 'halluc' && claim.verdict === 'valid') {
+      points -= 10
+    }
   })
-  game.addScore(100)
+  missionStore.completeMission({ missao: nodeId, verdicts: { ...verdicts.value } })
+  game.addScore(points)
   game.kpis.missoesConcluidas = (game.kpis.missoesConcluidas ?? 0) + 1
   router.push('/mission/result')
 }
@@ -37,7 +42,6 @@ const verdicts = ref({})
 const currentClaim = computed(
   () => Object.keys(verdicts.value).find((id) => verdicts.value[id] === null) ?? null,
 )
-const classified = computed(() => Object.values(verdicts.value).filter(Boolean).length)
 
 const classify = (id, verdict) => {
   verdicts.value[id] = verdict

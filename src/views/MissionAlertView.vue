@@ -1,20 +1,43 @@
 <script setup>
-import { nextTick, onBeforeUnmount, onMounted, useTemplateRef } from 'vue'
-import { useRouter } from 'vue-router'
+import { nextTick, onBeforeUnmount, onMounted, useTemplateRef, computed } from 'vue'
+import { useRouter, useRoute } from 'vue-router'
 import BaseButton from '@/components/atoms/BaseButton.vue'
 import BaseIcon from '@/components/atoms/BaseIcon.vue'
 import AppWindow from '@/components/organisms/AppWindow.vue'
 import GameScreen from '@/components/templates/GameScreen.vue'
+import ensino from '@/data/capitulo_ensino.json'
+import trabalho from '@/data/capitulo_trabalho.json'
+import { useGameStateStore } from '@/stores/gameState'
 
+const game = useGameStateStore()
 const router = useRouter()
 const dialog = useTemplateRef('dialog')
+const route = useRoute()
+const missionId = computed(() => route.params.id)
+const mission = computed(() => {
+  const id = missionId.value
+  if (!id) return null
+  const chapters = [ensino, trabalho]
+  for (const data of chapters) {
+    const node = (data.nos ?? []).find((no) => no.nodeId === id)
+    if (node) return node
+  }
+  return null
+})
 
-const rules = [
-  { label: 'Afirmação bem classificada', value: '+20 pts' },
-  { label: 'Expressão típica de IA marcada', value: '+10 pts' },
-  { label: 'Falso positivo', value: '−10 pts' },
-  { label: 'Autorização necessária', value: 'Resistente' },
-]
+const chapterLabel = computed(() => {
+  const id = mission.value?.nodeId
+  if (!id) return ''
+  if (id.startsWith('ENS')) return 'Capítulo 1 · Ensino'
+  if (id.startsWith('TRAB')) return 'Capítulo 2 · Trabalho'
+  return ''
+})
+
+const rules = computed(() => [
+  { label: 'Afirmação bem classificada', value: `+${game.scoring.correctClaim} pts` },
+  { label: 'Expressão típica de IA marcada', value: `+${game.scoring.correctExpression} pts` },
+  { label: 'Falso positivo', value: `${game.scoring.falsePositive} pts` },
+])
 
 const onKeydown = (event) => {
   if (event.key === 'Escape') {
@@ -61,17 +84,14 @@ onBeforeUnmount(() => {
             <div class="flex items-center gap-2.5">
               <BaseIcon name="radio" class="text-red-text" />
               <p class="flex-1 text-red-text mono-label">Nova transmissão</p>
-              <p class="text-text-muted mono-meta">Missão 03 · Ensino</p>
+              <p class="text-text-muted mono-meta">{{ chapterLabel }}</p>
             </div>
 
             <h1 id="alert-title" class="text-red-text display-m text-shadow-red-glow">
-              Relatório de aproveitamento escolar
+              {{ mission?.title }}
             </h1>
 
-            <p id="alert-summary" class="text-text-secondary mono-body">
-              O Gabinete de Educação do Sistema publicou resultados perfeitos para o distrito.
-              Perfeitos demais. Descobre o que é verdade antes que o relatório chegue às escolas.
-            </p>
+            <p id="alert-summary" class="text-text-secondary mono-body">{{ mission?.text }}</p>
 
             <dl class="flex flex-col border border-line-hair" aria-label="Pontuação e requisitos">
               <div
@@ -91,7 +111,9 @@ onBeforeUnmount(() => {
 
             <div class="flex flex-wrap items-center justify-end gap-3">
               <BaseButton variant="link" to="/base">Voltar à base</BaseButton>
-              <BaseButton icon="arrow-right" to="/mission">Iniciar análise</BaseButton>
+              <BaseButton icon="arrow-right" to="`/mission/${missionId}`"
+                >Iniciar análise</BaseButton
+              >
             </div>
           </div>
         </AppWindow>

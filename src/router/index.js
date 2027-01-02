@@ -29,7 +29,7 @@ const router = createRouter({
       component: () => import('@/views/MissionAlertView.vue'),
     },
     {
-      path: '/mission',
+      path: '/mission/:id',
       name: 'mission', // 05 Análise de relatório
       component: () => import('@/views/MissionView.vue'),
     },
