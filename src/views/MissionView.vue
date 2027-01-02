@@ -35,7 +35,7 @@ const submit = () => {
   missionStore.completeMission({ missao: nodeId, verdicts: { ...verdicts.value } })
   game.addScore(points)
   game.kpis.missoesConcluidas = (game.kpis.missoesConcluidas ?? 0) + 1
-  router.push('/mission/result')
+  router.push('/mission/${nodeId}/result')
 }
 
 const verdicts = ref({})

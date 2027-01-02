@@ -52,26 +52,22 @@ const RANK_BLOCKS = computed(() =>
 
 const CHAPTERS = computed(() => {
   const chapters = [
-    {
-      id: 'ensino',
-      data: ensino,
-    },
-    {
-      id: 'trabalho',
-      data: trabalho,
-    },
+    { id: 'ensino', data: ensino },
+    { id: 'trabalho', data: trabalho },
   ]
-
   return chapters.map((ch) => {
     const missions = (ch.data.nos ?? [])
       .filter((no) => no.tipo === 'desafio')
-      .map((no, index) => ({
-        number: String(index + 1).padStart(2, 0),
-        title: no.title,
-        meta: '',
-        state: 'current',
-        to: `/mission/${no.nodeId}`,
-      }))
+      .map((no, index) => {
+        const isDone = mission.reportArchive.includes(no.nodeId)
+        return {
+          number: String(index + 1).padStart(2, 0),
+          title: no.title,
+          meta: '',
+          state: isDone ? 'done' : 'current',
+          to: isDone ? `/mission/${no.nodeId}/result` : `/mission/${no.nodeId}`,
+        }
+      })
     missions.push(quizRow(ch.id, 'Q'))
     return {
       id: ch.id,

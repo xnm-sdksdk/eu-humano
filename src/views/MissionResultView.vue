@@ -6,12 +6,14 @@ import BaseButton from '@/components/atoms/BaseButton.vue'
 import BaseIcon from '@/components/atoms/BaseIcon.vue'
 import AppWindow from '@/components/organisms/AppWindow.vue'
 import GameScreen from '@/components/templates/GameScreen.vue'
+import { useRoute } from 'vue-router'
 
 const missionStore = useMissionStore()
 const story = useStoryStore()
-const missionId = computed(() => missionStore.currentMission)
+const route = useRoute()
+const missionId = computed(() => route.params.id)
 const mission = computed(() => story.dilemmaById(missionId.value))
-const verdicts = computed(() => missionStore.lastMissionVerdicts ?? {})
+const verdicts = computed(() => missionStore.missionResults[missionId.value] ?? {})
 
 const results = computed(() => {
   if (!mission.value?.claims) return []
@@ -82,7 +84,7 @@ const missionContext = computed(() => {
           </ol>
 
           <div class="mt-auto flex flex-wrap items-center gap-3">
-            <BaseButton variant="outline" :to="`/mission/${missionId}`">Rever relatório</BaseButton>
+            <BaseButton variant="outline" :to="`/mission/${missionId}`">Repetir Missão</BaseButton>
             <BaseButton icon="arrow-right" to="/base">Voltar à base</BaseButton>
           </div>
         </div>

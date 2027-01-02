@@ -56,6 +56,7 @@ export const useMissionStore = defineStore('mission', {
         reportArchive: [],
         quizResults: {},
         lastMissionVerdicts: {},
+        missionResults: {},
     }),
     getters: {
         verificationRate() {
@@ -137,7 +138,7 @@ export const useMissionStore = defineStore('mission', {
             this.archiveReport(id)
             this.currentMission = id
             this.activeMission = null
-            if (verdicts) this.lastMissionVerdicts = verdicts
+            if (verdicts) this.missionResults[id] = verdicts
         },
         submitQuiz(id, correct) {
             if (!QUIZZES[id]) return

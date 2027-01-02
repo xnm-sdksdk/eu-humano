@@ -34,7 +34,7 @@ const router = createRouter({
       component: () => import('@/views/MissionView.vue'),
     },
     {
-      path: '/mission/result',
+      path: '/mission/:id/result',
       name: 'mission-result', // 06 Resultado da missão
       component: () => import('@/views/MissionResultView.vue'),
     },
